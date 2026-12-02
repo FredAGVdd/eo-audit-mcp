@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="522" viewBox="0 0 900 522" role="img" aria-labelledby="t d">
+<title id="t">A real Claude Code session with eo-audit-mcp</title>
+<desc id="d">A real Claude Code session. The prompt: "Audit http://localhost:4173/journal/water-temperature.html with eo-audit. Use the what-if mode. In under 120 words: the score now, the score with the suggested patches, and what I still have to do myself." Claude calls the eo-audit MCP tool geo_score with whatIf: true and answers: Score now: 57/100 (D). SEO is 69 and GEO is 45. With the suggested patches: about 83/100 (B). SEO is 96 and GEO is 70. This is an estimate. It only holds if you replace the 10 TODO placeholders with real values: the og:image, the author URL, the publisher name, the sitemap URL and similar. What you still have to do yourself: - Citations: link claims to outside primary sources (+8). - Quotations: add attributed quotes in a `&lt;blockquote&gt;` (+8). - Title: shorten it to 60 characters or fewer. - Meta description: lengthen it to 70–160 characters. - schema.props: fix the remaining Article schema properties. - Blocked crawlers: the robots.txt patch allows OAI-SearchBot and PerplexityBot. Skip it if the block is deliberate.</desc>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;font-size:13.5px;fill:#c9d1d9}
+.dim{fill:#8b949e}.white{fill:#f0f6fc}.b{font-weight:700}.green{fill:#3fb950}.cyan{fill:#79c0ff}.prompt{fill:#d2a8ff}
+@keyframes a0{0%,4.27%{opacity:0}5.27%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a0{animation:a0 23.4s linear infinite}
+@keyframes a1{0%,4.7%{opacity:0}5.7%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a1{animation:a1 23.4s linear infinite}
+@keyframes a2{0%,5.13%{opacity:0}6.13%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a2{animation:a2 23.4s linear infinite}
+@keyframes a3{0%,14.96%{opacity:0}15.96%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a3{animation:a3 23.4s linear infinite}
+@keyframes a4{0%,15.17%{opacity:0}16.17%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a4{animation:a4 23.4s linear infinite}
+@keyframes a5{0%,23.5%{opacity:0}24.5%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a5{animation:a5 23.4s linear infinite}
+@keyframes a6{0%,24.36%{opacity:0}25.36%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a6{animation:a6 23.4s linear infinite}
+@keyframes a7{0%,32.05%{opacity:0}33.05%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a7{animation:a7 23.4s linear infinite}
+@keyframes a8{0%,33.76%{opacity:0}34.76%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a8{animation:a8 23.4s linear infinite}
+@keyframes a9{0%,35.47%{opacity:0}36.47%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a9{animation:a9 23.4s linear infinite}
+@keyframes a10{0%,37.18%{opacity:0}38.18%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a10{animation:a10 23.4s linear infinite}
+@keyframes a11{0%,38.89%{opacity:0}39.89%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a11{animation:a11 23.4s linear infinite}
+@keyframes a12{0%,40.6%{opacity:0}41.6%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a12{animation:a12 23.4s linear infinite}
+@keyframes a13{0%,42.31%{opacity:0}43.31%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a13{animation:a13 23.4s linear infinite}
+@keyframes a14{0%,44.02%{opacity:0}45.02%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a14{animation:a14 23.4s linear infinite}
+@keyframes a15{0%,45.73%{opacity:0}46.73%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a15{animation:a15 23.4s linear infinite}
+@keyframes a16{0%,47.44%{opacity:0}48.44%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a16{animation:a16 23.4s linear infinite}
+@keyframes a17{0%,49.15%{opacity:0}50.15%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a17{animation:a17 23.4s linear infinite}
+@keyframes a18{0%,50.85%{opacity:0}51.85%,93.59%{opacity:1}95.73%,100%{opacity:0}}.a18{animation:a18 23.4s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="900" height="522" rx="10" fill="#0d1117"/>
+<rect x=".5" y=".5" width="899" height="521" rx="10" fill="none" stroke="#30363d"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text x="450" y="22" text-anchor="middle" class="dim" style="font-size:12px">Claude Code — eo-audit-mcp as an MCP server (real session)</text>
+<line x1="0" y1="36" x2="900" y2="36" stroke="#21262d"/>
+<text x="22" y="63" class="a0 prompt" xml:space="preserve">&gt; Audit http://localhost:4173/journal/water-temperature.html with eo-audit. Use the what-if</text>
+<text x="22" y="82" class="a1 prompt" xml:space="preserve">  mode. In under 120 words: the score now, the score with the suggested patches, and what I</text>
+<text x="22" y="101" class="a2 prompt" xml:space="preserve">  still have to do myself.</text>
+<text x="22" y="139" class="a3" xml:space="preserve"><tspan class="green">⏺ </tspan><tspan class="b">eo-audit - geo_score</tspan> (MCP)(url: "http://localhost:4173/journal/water-temperature.html",</text>
+<text x="22" y="158" class="a4 dim" xml:space="preserve">  whatIf: true)</text>
+<text x="22" y="177" class="a5 dim" xml:space="preserve">  ⎿  {"url":"http://localhost:4173/journal/water-temperature.html","finalUrl":"http://loc…</text>
+<text x="22" y="196" class="a6 dim" xml:space="preserve">     … the full JSON result (11418 characters)</text>
+<text x="22" y="234" class="a7" xml:space="preserve"><tspan class="white">⏺ </tspan><tspan class="b white">Score now:</tspan> 57/100 (D). SEO is 69 and GEO is 45.</text>
+<text x="22" y="272" class="a8" xml:space="preserve">  <tspan class="b white">With the suggested patches:</tspan> about 83/100 (B). SEO is 96 and GEO is 70. This is an</text>
+<text x="22" y="291" class="a9" xml:space="preserve">  estimate. It only holds if you replace the 10 TODO placeholders with real values: the</text>
+<text x="22" y="310" class="a10" xml:space="preserve">  og:image, the author URL, the publisher name, the sitemap URL and similar.</text>
+<text x="22" y="348" class="a11" xml:space="preserve">  <tspan class="b white">What you still have to do yourself:</tspan></text>
+<text x="22" y="386" class="a12" xml:space="preserve">  • <tspan class="b white">Citations:</tspan> link claims to outside primary sources (+8).</text>
+<text x="22" y="405" class="a13" xml:space="preserve">  • <tspan class="b white">Quotations:</tspan> add attributed quotes in a <tspan class="cyan">&lt;blockquote&gt;</tspan> (+8).</text>
+<text x="22" y="424" class="a14" xml:space="preserve">  • <tspan class="b white">Title:</tspan> shorten it to 60 characters or fewer.</text>
+<text x="22" y="443" class="a15" xml:space="preserve">  • <tspan class="b white">Meta description:</tspan> lengthen it to 70–160 characters.</text>
+<text x="22" y="462" class="a16" xml:space="preserve">  • <tspan class="b white">schema.props:</tspan> fix the remaining Article schema properties.</text>
+<text x="22" y="481" class="a17" xml:space="preserve">  • <tspan class="b white">Blocked crawlers:</tspan> the robots.txt patch allows OAI-SearchBot and PerplexityBot. Skip it</text>
+<text x="22" y="500" class="a18" xml:space="preserve">    if the block is deliberate.</text>
+</svg>

@@ -1,0 +1,108 @@
+name: EO audit
+description: Audit web pages for AI answer-engine readiness (GEO) and SEO, and fail the job when a score is below a minimum.
+author: Frederik Vandendriessche
+branding:
+  icon: search
+  color: blue
+
+inputs:
+  urls:
+    description: The URLs to audit. Put a space or a line break between two URLs.
+    required: true
+  min-geo:
+    description: Minimum GEO sub-score (0-100). Empty means no minimum.
+    required: false
+    default: ""
+  min-seo:
+    description: Minimum SEO sub-score (0-100). Empty means no minimum.
+    required: false
+    default: ""
+  min-score:
+    description: Minimum overall score (0-100). Empty means no minimum.
+    required: false
+    default: ""
+  crawl:
+    description: Audit up to this number of pages (1 or more) of each site, from its sitemap or its links. Each page must pass. Empty means only the given URLs. The value in the workflow is the confirmation for a value above 1000.
+    required: false
+    default: ""
+  allow-partial:
+    description: Set to "true" to let a partial report (no score, for example HTTP 404) pass.
+    required: false
+    default: "false"
+  html-report:
+    description: Set to "true" to write an interactive HTML report for each URL (or each site with crawl) and upload the reports as the build artifact "eo-audit-report".
+    required: false
+    default: "false"
+  node-version:
+    description: The Node.js version that runs the audit.
+    required: false
+    default: "22"
+
+outputs:
+  result:
+    description: '"pass" when all URLs passed, "fail" when a URL failed, "error" when an audit did not run.'
+    value: ${{ steps.check.outputs.result }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Install and build eo-audit-mcp
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci --ignore-scripts --no-audit --no-fund
+        npm run build
+
+    - name: Run the EO audit
+      id: check
+      shell: bash
+      # The inputs go through environment variables. The script does not contain them as text.
+      env:
+        GEO_ACTION_PATH: ${{ github.action_path }}
+        GEO_URLS: ${{ inputs.urls }}
+        GEO_MIN_GEO: ${{ inputs.min-geo }}
+        GEO_MIN_SEO: ${{ inputs.min-seo }}
+        GEO_MIN_SCORE: ${{ inputs.min-score }}
+        GEO_ALLOW_PARTIAL: ${{ inputs.allow-partial }}
+        GEO_CRAWL: ${{ inputs.crawl }}
+        GEO_HTML_REPORT: ${{ inputs.html-report }}
+      run: |
+        set -f # No file name expansion when the URL list splits into words.
+        urls=($GEO_URLS)
+        set +f
+        if [ "${#urls[@]}" -eq 0 ]; then
+          echo "::error::The input 'urls' is empty."
+          echo "result=error" >> "$GITHUB_OUTPUT"
+          exit 2
+        fi
+        args=(check)
+        if [ -n "$GEO_MIN_GEO" ]; then args+=(--min-geo "$GEO_MIN_GEO"); fi
+        if [ -n "$GEO_MIN_SEO" ]; then args+=(--min-seo "$GEO_MIN_SEO"); fi
+        if [ -n "$GEO_MIN_SCORE" ]; then args+=(--min-score "$GEO_MIN_SCORE"); fi
+        if [ "$GEO_ALLOW_PARTIAL" = "true" ]; then args+=(--allow-partial); fi
+        if [ -n "$GEO_CRAWL" ]; then args+=(--crawl "$GEO_CRAWL" --yes); fi
+        if [ "$GEO_HTML_REPORT" = "true" ]; then args+=(--html "$RUNNER_TEMP/eo-audit-report"); fi
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then args+=(--summary "$GITHUB_STEP_SUMMARY"); fi
+        set +e
+        node "$GEO_ACTION_PATH/dist/index.js" "${args[@]}" -- "${urls[@]}"
+        code=$?
+        set -e
+        case "$code" in
+          0) result=pass ;;
+          1) result=fail ;;
+          *) result=error ;;
+        esac
+        echo "result=$result" >> "$GITHUB_OUTPUT"
+        exit "$code"
+
+    - name: Upload the HTML reports
+      if: ${{ always() && inputs.html-report == 'true' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: eo-audit-report
+        path: ${{ runner.temp }}/eo-audit-report
+        if-no-files-found: ignore

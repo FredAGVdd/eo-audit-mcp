@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A Practical Guide to Generative Engine Optimization</title>
+  <meta name="description" content="Learn how to make your pages easy for AI answer engines to find, understand and cite, with concrete steps for structured data and llms.txt.">
+  <link rel="canonical" href="https://example.com/blog/geo-guide">
+  <link rel="alternate" type="text/markdown" href="/blog/geo-guide.md">
+  <meta property="og:title" content="A Practical Guide to Generative Engine Optimization">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://example.com/images/geo-guide.png">
+  <meta property="og:url" content="https://example.com/blog/geo-guide">
+  <meta property="og:description" content="Concrete steps to make your pages easy for AI answer engines to cite.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Practical Guide to GEO">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://example.com/#org",
+        "name": "Example Co",
+        "url": "https://example.com/",
+        "logo": "https://example.com/logo.png",
+        "sameAs": ["https://www.linkedin.com/company/example"]
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "A Practical Guide to Generative Engine Optimization",
+        "author": { "@type": "Person", "name": "Jane Doe", "url": "https://example.com/about/jane" },
+        "datePublished": "2026-01-15T09:00:00Z",
+        "dateModified": "2026-03-02T12:00:00Z",
+        "image": "https://example.com/images/geo-guide.png",
+        "publisher": { "@id": "https://example.com/#org" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://example.com/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "GEO guide", "item": "https://example.com/blog/geo-guide" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header><nav><a href="/">Home</a> <a href="/blog/">Blog</a></nav></header>
+  <main>
+    <article>
+      <h1>A Practical Guide to Generative Engine Optimization</h1>
+      <p class="byline">By <a rel="author" href="https://example.com/about/jane">Jane Doe</a> · Updated <time datetime="2026-02-01T10:00:00Z">1 February 2026</time></p>
+      <p>Generative engine optimization, usually shortened to GEO, is the practice of making web pages easy for AI answer engines to discover, understand and cite. Search engines rank documents; answer engines retrieve passages, synthesize an answer and attribute the claims they use. That shift changes which signals matter most, and it rewards pages that are explicit about what they are, who wrote them and when they were last updated.</p>
+      <p>The effect is measurable. In the <a href="https://arxiv.org/abs/2311.09735">GEO benchmark from Princeton and IIT Delhi</a>, pages that added quotations gained about 40% more visibility in generated answers, and pages that added statistics gained about 30%. Keyword stuffing did worse than doing nothing.</p>
+      <blockquote>Including citations, quotations from relevant sources, and statistics can significantly boost source visibility.<br>— Aggarwal et al., KDD 2024</blockquote>
+      <p>This guide walks through the practical steps that a small team can take in an afternoon. None of them require a redesign, and most of them also improve classic search performance, so there is very little downside to doing the work now rather than later.</p>
+      <h2>Make the page machine readable</h2>
+      <p>Start with structured data. A single JSON-LD block that describes the publisher as an Organization, the page as an Article or BlogPosting, and the location of the page through a BreadcrumbList gives crawlers an unambiguous summary. Include a headline, an author with a name and a profile link, a publication date and a modification date. Authorship and freshness are among the strongest citation signals because answer engines prefer sources they can attribute and date.</p>
+      <p>Keep the markup valid. A single stray comma makes the whole block unreadable, and consumers silently ignore invalid blocks instead of reporting them. Validate the output whenever your templates change.</p>
+      <ul>
+        <li>Organization on the home page, with name, url, logo and sameAs.</li>
+        <li>Article or BlogPosting on each article, with author and dates.</li>
+        <li>BreadcrumbList on inner pages.</li>
+      </ul>
+      <h2>Write in self-contained sections</h2>
+      <p>Answer engines retrieve content section by section. Each section should open with a descriptive heading and answer one question completely, without relying on context from earlier paragraphs. Short definitions, concrete numbers and clear comparisons are easy to quote, which makes them more likely to be cited.</p>
+      <p>Avoid thin pages. A page with only a few sentences rarely contains enough substance to be the best answer to anything, so consolidate related thin pages into one thorough resource.</p>
+      <h2>Let the right crawlers in</h2>
+      <p>Check your robots file. The <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">Google robots.txt documentation</a> explains the syntax, and a typical file is smaller than 2 KB. Blocking answer-engine crawlers such as OAI-SearchBot, Claude-SearchBot or PerplexityBot removes your pages from the answers those products generate. Training crawlers are a separate decision, and blocking them does not remove you from answers. Finally, publish an llms.txt file at the root of your site with a short summary and links to your most important pages.</p>
+    </article>
+  </main>
+  <footer><p>Copyright Example Co</p></footer>
+</body>
+</html>

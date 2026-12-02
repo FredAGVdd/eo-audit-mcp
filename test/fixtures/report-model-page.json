@@ -1,0 +1,340 @@
+{
+  "kind": "page",
+  "host": "www.northwind-outdoors.com",
+  "url": "https://www.northwind-outdoors.com/guides/pick-a-backpack",
+  "generatedAt": "2026-11-05T09:40:03.000Z",
+  "toolVersion": "0.1.0",
+  "scores": {
+    "overall": 78,
+    "geo": 70,
+    "seo": 86,
+    "grade": "B",
+    "lowConfidence": false
+  },
+  "stats": {
+    "pagesAudited": 1,
+    "pagesFailed": 0,
+    "fixes": 4,
+    "potentialScore": 14
+  },
+  "gates": [
+    {
+      "id": "page.indexable",
+      "label": "Indexable",
+      "status": "pass",
+      "credit": 1,
+      "detail": "No noindex tag or header on the audited pages."
+    },
+    {
+      "id": "page.snippet",
+      "label": "Snippets allowed",
+      "status": "pass",
+      "credit": 1,
+      "detail": "No nosnippet or max-snippet:0 directive."
+    },
+    {
+      "id": "content.rendering",
+      "label": "Server-rendered",
+      "status": "pass",
+      "credit": 1,
+      "detail": "The main content is in the server HTML."
+    },
+    {
+      "id": "crawlers.robots_reachable",
+      "label": "robots.txt reachable",
+      "status": "pass",
+      "credit": 1,
+      "detail": "robots.txt answered 200 in 140 ms."
+    },
+    {
+      "id": "crawlers.search",
+      "label": "Search crawlers allowed",
+      "status": "pass",
+      "credit": 1,
+      "detail": "Googlebot and Bingbot can crawl the site."
+    },
+    {
+      "id": "crawlers.answer",
+      "label": "AI answer crawlers allowed",
+      "status": "fail",
+      "credit": 0.2,
+      "detail": "robots.txt blocks 4 of 5 weighted AI answer crawlers, including OAI-SearchBot."
+    },
+    {
+      "id": "crawlers.content_signal",
+      "label": "AI input allowed",
+      "status": "unknown",
+      "credit": null,
+      "detail": "robots.txt has no Content-Signal line, so the preference is not stated."
+    }
+  ],
+  "fixes": [
+    {
+      "key": "page:crawlers.answer",
+      "id": "crawlers.answer",
+      "title": "Allow AI answer crawlers",
+      "category": "geo",
+      "impact": "high",
+      "gain": 9.2,
+      "scope": "page",
+      "message": "robots.txt blocks OAI-SearchBot, PerplexityBot and Claude-SearchBot. These crawlers feed ChatGPT search, Perplexity and Claude.",
+      "fix": "Add an Allow group for the AI answer crawlers in robots.txt. Keep training crawlers blocked if you want.",
+      "together": [
+        "crawlers.content_signal"
+      ],
+      "patch": {
+        "kind": "robots.txt",
+        "apply": "Add these lines to /robots.txt, above the `User-agent: *` group.",
+        "content": "# Let AI answer crawlers read the site\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\n\nSitemap: TODO: the absolute URL of your sitemap\n",
+        "placeholders": [
+          "TODO: the absolute URL of your sitemap"
+        ],
+        "filename": "robots.txt"
+      },
+      "unscored": false,
+      "owner": "server"
+    },
+    {
+      "key": "page:content.citations",
+      "id": "content.citations",
+      "title": "Cite your sources",
+      "category": "geo",
+      "impact": "high",
+      "gain": 5.4,
+      "scope": "page",
+      "message": "The guide makes 6 claims about fit and load but links to no outside source.",
+      "fix": "Link two or three trusted sources near the claims they support.",
+      "unscored": false,
+      "owner": "content"
+    },
+    {
+      "key": "page:schema.article",
+      "id": "schema.article",
+      "title": "Add Article markup",
+      "category": "seo",
+      "impact": "medium",
+      "gain": 2.9,
+      "scope": "page",
+      "message": "The guide has no Article markup.",
+      "fix": "Add Article JSON-LD with headline, author and dates.",
+      "patch": {
+        "kind": "json-ld",
+        "apply": "Add this script to the <head> of each guide. Use the values of that page.",
+        "content": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"How to pick a backpack\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"TODO: the name of the author\"\n  },\n  \"datePublished\": \"TODO: the publication date (ISO 8601)\",\n  \"dateModified\": \"2026-10-02\",\n  \"image\": \"https://www.northwind-outdoors.com/img/backpacks.jpg\"\n}",
+        "placeholders": [
+          "TODO: the name of the author",
+          "TODO: the publication date (ISO 8601)"
+        ],
+        "filename": "article.jsonld"
+      },
+      "unscored": false,
+      "owner": "template"
+    },
+    {
+      "key": "page:content.quotations",
+      "id": "content.quotations",
+      "title": "Quote an expert",
+      "category": "geo",
+      "impact": "low",
+      "gain": 1.2,
+      "scope": "page",
+      "message": "The guide quotes no person.",
+      "fix": "Add a short quote from a named expert, with their role.",
+      "unscored": false,
+      "owner": "content"
+    },
+    {
+      "key": "page:og.description",
+      "id": "og.description",
+      "title": "Add og:description",
+      "category": "seo",
+      "impact": "low",
+      "gain": 0.4,
+      "scope": "page",
+      "message": "The page has no og:description.",
+      "fix": "Add an og:description tag with the meta description text.",
+      "unscored": false,
+      "owner": "template"
+    },
+    {
+      "key": "page:llms.present",
+      "id": "llms.present",
+      "title": "Add an llms.txt",
+      "category": "geo",
+      "impact": "medium",
+      "gain": 0,
+      "scope": "site",
+      "message": "The site has no /llms.txt file.",
+      "fix": "Add an llms.txt that lists your most useful pages with a short summary each.",
+      "patch": {
+        "kind": "llms.txt",
+        "apply": "Save this file as /llms.txt at the root of the site.",
+        "content": "# Northwind Outdoors\n\n> TODO: one sentence that says what the site offers\n\n## Guides\n\n- [How to pick a backpack](https://www.northwind-outdoors.com/guides/pick-a-backpack): Sizes, fit and volume\n- [Layering for cold weather](https://www.northwind-outdoors.com/guides/layering): Base, mid and shell layers\n\n## Products\n\n- [Backpacks](https://www.northwind-outdoors.com/products/backpacks)\n- [Tents](https://www.northwind-outdoors.com/products/tents)\n",
+        "placeholders": [
+          "TODO: one sentence that says what the site offers"
+        ],
+        "filename": "llms.txt"
+      },
+      "unscored": true,
+      "owner": "server"
+    }
+  ],
+  "pages": [],
+  "crawlers": [
+    {
+      "token": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "surface": "ChatGPT search",
+      "weight": 3,
+      "robots": "blocked",
+      "firewall": "allowed",
+      "firewallAssessment": "200 for the bot and for the browser control.",
+      "verified": "Not seen in logs (7 days)",
+      "purpose": "answer"
+    },
+    {
+      "token": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "surface": "ChatGPT, when a user shares a link",
+      "weight": 0,
+      "robots": "blocked",
+      "firewall": "allowed",
+      "purpose": "user"
+    },
+    {
+      "token": "PerplexityBot",
+      "vendor": "Perplexity",
+      "surface": "Perplexity answers",
+      "weight": 2,
+      "robots": "blocked",
+      "firewall": "blocked",
+      "firewallAssessment": "403 for the bot, 200 for the browser control: user-agent block.",
+      "verified": "Blocked: 41 requests answered 403",
+      "purpose": "answer"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "surface": "Claude search",
+      "weight": 2,
+      "robots": "blocked",
+      "firewall": "not-tested",
+      "purpose": "answer"
+    },
+    {
+      "token": "Googlebot",
+      "vendor": "Google",
+      "surface": "Google Search and AI Overviews",
+      "weight": 3,
+      "robots": "allowed",
+      "firewall": "allowed",
+      "verified": "Verified: 1,204 requests from Google IP ranges",
+      "purpose": "search"
+    },
+    {
+      "token": "Bingbot",
+      "vendor": "Microsoft",
+      "surface": "Bing and Copilot",
+      "weight": 2,
+      "robots": "allowed",
+      "firewall": "unknown",
+      "firewallAssessment": "The probe timed out after 10 s.",
+      "purpose": "search"
+    },
+    {
+      "token": "GPTBot",
+      "vendor": "OpenAI",
+      "purpose": "training",
+      "surface": "Model training",
+      "weight": 0,
+      "robots": "blocked",
+      "firewall": "not-tested"
+    },
+    {
+      "token": "ClaudeBot",
+      "vendor": "Anthropic",
+      "purpose": "training",
+      "surface": "Model training",
+      "weight": 0,
+      "robots": "allowed",
+      "firewall": "not-tested"
+    }
+  ],
+  "pageType": {
+    "type": "article",
+    "reason": "The page has an h1, a long main text with sections and a byline area."
+  },
+  "share": [
+    {
+      "url": "https://www.northwind-outdoors.com/guides/pick-a-backpack",
+      "path": "/guides/pick-a-backpack",
+      "title": "How to pick a backpack: sizes, fit and volume",
+      "description": "Torso length, hip belt fit and the right volume for day hikes, weekends and thru-hikes, with a printable size chart and the five mistakes we see most often in our stores.",
+      "image": "https://cdn.northwind-outdoors.com/og/guides/pick-a-backpack.png",
+      "twitterImage": null,
+      "twitterCard": "summary_large_image",
+      "siteName": "Northwind Outdoors",
+      "imageNote": "1200 × 630, image/png, 412 KB",
+      "imageStatus": "pass"
+    }
+  ],
+  "webVitals": {
+    "level": "url",
+    "formFactor": "Phone",
+    "period": "28 days to 2 Nov 2026",
+    "metrics": [
+      {
+        "name": "LCP",
+        "label": "Largest Contentful Paint",
+        "p75": "2.9 s",
+        "rating": "needs-improvement"
+      },
+      {
+        "name": "INP",
+        "label": "Interaction to Next Paint",
+        "p75": "160 ms",
+        "rating": "good"
+      },
+      {
+        "name": "CLS",
+        "label": "Cumulative Layout Shift",
+        "p75": "0.02",
+        "rating": "good"
+      }
+    ]
+  },
+  "whatIf": {
+    "score": 88,
+    "grade": "B",
+    "geo": 81,
+    "seo": 95,
+    "applied": [
+      "Allow AI answer crawlers",
+      "Add Article markup",
+      "Add an llms.txt"
+    ],
+    "placeholders": 4,
+    "stillOpen": [
+      {
+        "title": "Cite your sources",
+        "gain": 5.4
+      },
+      {
+        "title": "Quote an expert",
+        "gain": 1.2
+      },
+      {
+        "title": "Add og:description",
+        "gain": 0.4
+      }
+    ],
+    "note": "An estimate. The tool pasted its own patches into a copy of the page in memory and scored the copy again. It changed nothing on the site. Each TODO placeholder got a stand-in value; the estimate is correct only when you fill in real values. Checks that need a request, for example the og:image check, keep their current result."
+  },
+  "notes": [],
+  "methodology": [
+    "The overall score is the mean of two sub-scores. The SEO score measures classic search signals: titles, descriptions, canonical URLs, Open Graph tags and structured data.",
+    "The GEO score measures how easily AI answer engines can find, read and quote the content. It looks at depth, structure, citations, statistics, freshness and authorship.",
+    "Access gates multiply the GEO score. When AI crawlers are blocked, good content cannot help, so the GEO score drops with the access credit.",
+    "For a site, each fix shows the mean gain on the affected pages. Gains of separate fixes do not always add up exactly."
+  ]
+}

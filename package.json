@@ -1,0 +1,64 @@
+{
+  "name": "eo-audit-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for engine optimization (EO): audits a web page for classic search (SEO), AI answer engines (GEO) and social link previews, with ranked fixes, ready-to-paste patches and a what-if score.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Frederik Vandendriessche",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FredAGVdd/eo-audit-mcp.git"
+  },
+  "homepage": "https://github.com/FredAGVdd/eo-audit-mcp#readme",
+  "bugs": "https://github.com/FredAGVdd/eo-audit-mcp/issues",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "geo",
+    "generative-engine-optimization",
+    "seo",
+    "llms.txt",
+    "structured-data",
+    "ai-agents",
+    "engine-optimization",
+    "aeo",
+    "social-previews"
+  ],
+  "bin": {
+    "eo-audit-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "start": "node dist/index.js",
+    "example": "node examples/client.mjs",
+    "demo": "node examples/before-after.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.5.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cheerio": "^1.2.0",
+    "tldts": "^7.4.18",
+    "undici": "^7.30.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

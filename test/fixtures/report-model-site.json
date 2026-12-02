@@ -1,0 +1,1206 @@
+{
+  "kind": "site",
+  "host": "www.northwind-outdoors.com",
+  "url": "https://www.northwind-outdoors.com/",
+  "generatedAt": "2026-11-05T09:42:17.000Z",
+  "toolVersion": "0.1.0",
+  "scores": {
+    "overall": 62,
+    "geo": 51,
+    "seo": 74,
+    "grade": "C",
+    "lowConfidence": true,
+    "grades": {
+      "A": 1,
+      "B": 1,
+      "C": 3,
+      "D": 3,
+      "F": 3
+    }
+  },
+  "stats": {
+    "pagesAudited": 13,
+    "pagesFailed": 2,
+    "fixes": 8,
+    "potentialScore": 24
+  },
+  "gates": [
+    {
+      "id": "page.indexable",
+      "label": "Indexable",
+      "status": "pass",
+      "credit": 1,
+      "detail": "No noindex tag or header on the audited pages."
+    },
+    {
+      "id": "page.snippet",
+      "label": "Snippets allowed",
+      "status": "pass",
+      "credit": 1,
+      "detail": "No nosnippet or max-snippet:0 directive."
+    },
+    {
+      "id": "content.rendering",
+      "label": "Server-rendered",
+      "status": "partial",
+      "credit": 0.7,
+      "detail": "Two collection pages render most of the product list with JavaScript."
+    },
+    {
+      "id": "crawlers.robots_reachable",
+      "label": "robots.txt reachable",
+      "status": "pass",
+      "credit": 1,
+      "detail": "robots.txt answered 200 in 140 ms."
+    },
+    {
+      "id": "crawlers.search",
+      "label": "Search crawlers allowed",
+      "status": "pass",
+      "credit": 1,
+      "detail": "Googlebot and Bingbot can crawl the site."
+    },
+    {
+      "id": "crawlers.answer",
+      "label": "AI answer crawlers allowed",
+      "status": "fail",
+      "credit": 0.2,
+      "detail": "robots.txt blocks 4 of 5 weighted AI answer crawlers, including OAI-SearchBot."
+    },
+    {
+      "id": "crawlers.content_signal",
+      "label": "AI input allowed",
+      "status": "unknown",
+      "credit": null,
+      "detail": "robots.txt has no Content-Signal line, so the preference is not stated."
+    }
+  ],
+  "fixes": [
+    {
+      "key": "site:crawlers.answer",
+      "id": "crawlers.answer",
+      "title": "Allow AI answer crawlers",
+      "category": "geo",
+      "impact": "high",
+      "gain": 18.4,
+      "scope": "site",
+      "message": "robots.txt blocks OAI-SearchBot, PerplexityBot and Claude-SearchBot. These crawlers feed ChatGPT search, Perplexity and Claude.",
+      "fix": "Add an Allow group for the AI answer crawlers in robots.txt. Keep training crawlers blocked if you want.",
+      "together": [
+        "crawlers.content_signal"
+      ],
+      "patch": {
+        "kind": "robots.txt",
+        "apply": "Add these lines to /robots.txt, above the `User-agent: *` group.",
+        "content": "# Let AI answer crawlers read the site\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nAllow: /\n\nSitemap: TODO: the absolute URL of your sitemap\n",
+        "placeholders": [
+          "TODO: the absolute URL of your sitemap"
+        ],
+        "filename": "robots.txt"
+      },
+      "unscored": false,
+      "owner": "server"
+    },
+    {
+      "key": "recurring:content.citations",
+      "id": "content.citations",
+      "title": "Cite your sources",
+      "category": "geo",
+      "impact": "high",
+      "gain": 6.2,
+      "scope": "recurring",
+      "pagesAffected": 8,
+      "share": 0.8,
+      "examples": [
+        "https://www.northwind-outdoors.com/guides/pick-a-backpack",
+        "https://www.northwind-outdoors.com/guides/layering",
+        "https://www.northwind-outdoors.com/blog/winter-camping-checklist",
+        "https://www.northwind-outdoors.com/blog/ultralight-myths",
+        "https://www.northwind-outdoors.com/about"
+      ],
+      "message": "8 pages make claims but link to no outside source.",
+      "fix": "Link two or three trusted sources near the claims they support.",
+      "unscored": false,
+      "owner": "content",
+      "pageGain": 9.8
+    },
+    {
+      "key": "site:schema.organization",
+      "id": "schema.organization",
+      "title": "Add Organization markup",
+      "category": "seo",
+      "impact": "medium",
+      "gain": 4.1,
+      "scope": "site",
+      "message": "The home page has no Organization markup, so engines cannot connect the brand to its logo and profiles.",
+      "fix": "Add an Organization JSON-LD block to the home page with the name, URL, logo and sameAs links.",
+      "patch": {
+        "kind": "json-ld",
+        "apply": "Add this script to the <head> of the home page.",
+        "content": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Northwind Outdoors\",\n  \"url\": \"https://www.northwind-outdoors.com/\",\n  \"logo\": \"TODO: the absolute URL of the logo\",\n  \"sameAs\": [\n    \"TODO: the URL of a social profile\",\n    \"TODO: the URL of a social profile\"\n  ]\n}\n</script>",
+        "placeholders": [
+          "TODO: the absolute URL of the logo",
+          "TODO: the URL of a social profile"
+        ],
+        "filename": "organization.jsonld"
+      },
+      "unscored": false,
+      "owner": "template"
+    },
+    {
+      "key": "recurring:meta.description",
+      "id": "meta.description",
+      "title": "Add a meta description",
+      "category": "seo",
+      "impact": "medium",
+      "gain": 3.6,
+      "scope": "recurring",
+      "pagesAffected": 5,
+      "share": 0.5,
+      "examples": [
+        "https://www.northwind-outdoors.com/products/trailhead-45l",
+        "https://www.northwind-outdoors.com/products/summit-2p-tent",
+        "https://www.northwind-outdoors.com/products/backpacks"
+      ],
+      "message": "5 pages have no meta description. Search and answer engines then write their own summary.",
+      "fix": "Write a 120–160 character description for each page that says what the page offers.",
+      "patch": {
+        "kind": "html-head",
+        "apply": "Add these tags to the <head> of each product page. Use the values of that page.",
+        "content": "<meta name=\"description\" content=\"TODO: a 120-160 character summary of the page\">\n<meta property=\"og:title\" content=\"Trailhead 45L Backpack\">\n<meta property=\"og:description\" content=\"TODO: a 120-160 character summary of the page\">\n<meta property=\"og:image\" content=\"TODO: the absolute URL of a 1200x630 image\">\n<meta property=\"og:url\" content=\"https://www.northwind-outdoors.com/products/trailhead-45l\">\n<meta property=\"og:type\" content=\"product\">",
+        "placeholders": [
+          "TODO: a 120-160 character summary of the page",
+          "TODO: the absolute URL of a 1200x630 image"
+        ],
+        "filename": "head-tags.html"
+      },
+      "unscored": false,
+      "owner": "content",
+      "pageGain": 9.4
+    },
+    {
+      "key": "recurring:schema.article",
+      "id": "schema.article",
+      "title": "Add Article markup",
+      "category": "seo",
+      "impact": "medium",
+      "gain": 2.9,
+      "scope": "recurring",
+      "pagesAffected": 4,
+      "share": 0.4,
+      "examples": [
+        "https://www.northwind-outdoors.com/guides/pick-a-backpack",
+        "https://www.northwind-outdoors.com/guides/layering",
+        "https://www.northwind-outdoors.com/blog/winter-camping-checklist",
+        "https://www.northwind-outdoors.com/blog/ultralight-myths"
+      ],
+      "message": "Guides and blog posts have no Article markup with an author and a date.",
+      "fix": "Add Article JSON-LD with headline, author, datePublished and dateModified.",
+      "patch": {
+        "kind": "json-ld",
+        "apply": "Add this script to the <head> of each guide. Use the values of that page.",
+        "content": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"How to pick a backpack\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"TODO: the name of the author\"\n  },\n  \"datePublished\": \"TODO: the publication date (ISO 8601)\",\n  \"dateModified\": \"2026-10-02\",\n  \"image\": \"https://www.northwind-outdoors.com/img/backpacks.jpg\"\n}",
+        "placeholders": [
+          "TODO: the name of the author",
+          "TODO: the publication date (ISO 8601)"
+        ],
+        "filename": "article.jsonld"
+      },
+      "unscored": false,
+      "owner": "template",
+      "pageGain": 9.4
+    },
+    {
+      "key": "recurring:content.statistics",
+      "id": "content.statistics",
+      "title": "Add concrete numbers",
+      "category": "geo",
+      "impact": "medium",
+      "gain": 2.2,
+      "scope": "recurring",
+      "pagesAffected": 6,
+      "share": 0.6,
+      "examples": [
+        "https://www.northwind-outdoors.com/guides/layering",
+        "https://www.northwind-outdoors.com/about"
+      ],
+      "message": "Most pages have few numbers. Answer engines prefer content with specific, checkable facts.",
+      "fix": "Add measurements, prices, test results or dates where they help the reader.",
+      "unscored": false,
+      "owner": "content",
+      "pageGain": 4.8
+    },
+    {
+      "key": "recurring:content.author",
+      "id": "content.author",
+      "title": "Show the author",
+      "category": "geo",
+      "impact": "low",
+      "gain": 1.4,
+      "scope": "recurring",
+      "pagesAffected": 4,
+      "share": 0.4,
+      "examples": [
+        "https://www.northwind-outdoors.com/blog/winter-camping-checklist",
+        "https://www.northwind-outdoors.com/blog/ultralight-myths",
+        "https://www.northwind-outdoors.com/guides/pick-a-backpack",
+        "https://www.northwind-outdoors.com/guides/layering"
+      ],
+      "message": "4 pages do not name a person as the author.",
+      "fix": "Show the author with a link to a short profile page.",
+      "unscored": false,
+      "owner": "template",
+      "pageGain": 4.6,
+      "variants": [
+        {
+          "message": "The blog post shows no author name.",
+          "fix": "Add a byline with the author name and a link to a short profile page.",
+          "pages": [
+            "https://www.northwind-outdoors.com/blog/winter-camping-checklist",
+            "https://www.northwind-outdoors.com/blog/ultralight-myths"
+          ]
+        },
+        {
+          "message": "The guide names a team (“Northwind staff”), not a person.",
+          "fix": "Name the person who wrote or checked the guide, with a link to a profile page.",
+          "pages": [
+            "https://www.northwind-outdoors.com/guides/pick-a-backpack",
+            "https://www.northwind-outdoors.com/guides/layering"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "site:crawlers.sitemap",
+      "id": "crawlers.sitemap",
+      "title": "List your sitemap in robots.txt",
+      "category": "seo",
+      "impact": "low",
+      "gain": 1.1,
+      "scope": "site",
+      "message": "robots.txt has no Sitemap line.",
+      "fix": "Add a Sitemap line with the absolute URL of the sitemap.",
+      "patch": {
+        "kind": "robots.txt",
+        "apply": "Add this line at the end of /robots.txt.",
+        "content": "Sitemap: https://www.northwind-outdoors.com/sitemap.xml",
+        "placeholders": [],
+        "filename": "robots.txt"
+      },
+      "unscored": false,
+      "owner": "server"
+    },
+    {
+      "key": "recurring:og.image.absolute",
+      "id": "og.image.absolute",
+      "title": "Use an absolute og:image URL",
+      "category": "seo",
+      "impact": "low",
+      "gain": 0.6,
+      "scope": "recurring",
+      "pagesAffected": 2,
+      "share": 0.2,
+      "examples": [
+        "https://www.northwind-outdoors.com/products/backpacks",
+        "https://www.northwind-outdoors.com/products/tents"
+      ],
+      "message": "Two pages use a relative og:image URL. Some platforms ignore it.",
+      "fix": "Use the full URL, including https://.",
+      "unscored": false,
+      "owner": "template",
+      "pageGain": 3.9
+    },
+    {
+      "key": "page:page.lang",
+      "id": "page.lang",
+      "title": "Declare the page language",
+      "category": "seo",
+      "impact": "low",
+      "gain": 0.3,
+      "scope": "page",
+      "pagesAffected": 1,
+      "examples": [
+        "https://www.northwind-outdoors.com/legacy/size-chart.php?id=12"
+      ],
+      "message": "The page has no lang attribute on the html element.",
+      "fix": "Add lang=\"en\" to the html element of this page.",
+      "unscored": false,
+      "owner": "template",
+      "pageGain": 3.9
+    },
+    {
+      "key": "site:llms.present",
+      "id": "llms.present",
+      "title": "Add an llms.txt",
+      "category": "geo",
+      "impact": "medium",
+      "gain": 0,
+      "scope": "site",
+      "message": "The site has no /llms.txt file.",
+      "fix": "Add an llms.txt that lists your most useful pages with a short summary each.",
+      "patch": {
+        "kind": "llms.txt",
+        "apply": "Save this file as /llms.txt at the root of the site.",
+        "content": "# Northwind Outdoors\n\n> TODO: one sentence that says what the site offers\n\n## Guides\n\n- [How to pick a backpack](https://www.northwind-outdoors.com/guides/pick-a-backpack): Sizes, fit and volume\n- [Layering for cold weather](https://www.northwind-outdoors.com/guides/layering): Base, mid and shell layers\n\n## Products\n\n- [Backpacks](https://www.northwind-outdoors.com/products/backpacks)\n- [Tents](https://www.northwind-outdoors.com/products/tents)\n",
+        "placeholders": [
+          "TODO: one sentence that says what the site offers"
+        ],
+        "filename": "llms.txt"
+      },
+      "unscored": true,
+      "owner": "server"
+    },
+    {
+      "key": "site:crawlers.firewall",
+      "id": "crawlers.firewall",
+      "title": "Let AI crawlers through the firewall",
+      "category": "geo",
+      "impact": "high",
+      "gain": 0,
+      "scope": "site",
+      "message": "The firewall answered 403 to the PerplexityBot user agent, but 200 to a browser.",
+      "fix": "Allow the verified IP ranges of the AI crawlers in the firewall or bot management rules.",
+      "unscored": true,
+      "owner": "server"
+    },
+    {
+      "key": "recurring:og.image.valid",
+      "id": "og.image.valid",
+      "title": "Use a 1200 × 630 share image",
+      "category": "seo",
+      "impact": "low",
+      "gain": 0.4,
+      "scope": "recurring",
+      "pagesAffected": 3,
+      "share": 0.25,
+      "examples": [
+        "https://www.northwind-outdoors.com/products/trailhead-45l",
+        "https://www.northwind-outdoors.com/blog/winter-camping-checklist",
+        "https://www.northwind-outdoors.com/guides/layering"
+      ],
+      "message": "The og:image is missing, too small or uses http on 3 pages.",
+      "fix": "Give each key page an https og:image of 1200 × 630 pixels, below 5 MB.",
+      "unscored": false,
+      "owner": "content",
+      "pageGain": 1.7
+    },
+    {
+      "key": "page:schema.localbusiness",
+      "id": "schema.localbusiness",
+      "title": "Add LocalBusiness markup",
+      "category": "seo",
+      "impact": "medium",
+      "gain": 1.2,
+      "scope": "page",
+      "pagesAffected": 1,
+      "examples": [
+        "https://www.northwind-outdoors.com/stores/berlin"
+      ],
+      "owner": "template",
+      "pageGain": 15.6,
+      "message": "The store page has no LocalBusiness markup with the address and the opening hours.",
+      "fix": "Add LocalBusiness JSON-LD with the name, address, phone number and opening hours of the store.",
+      "unscored": false
+    },
+    {
+      "key": "page:page.h1",
+      "id": "page.h1",
+      "title": "Use one clear H1 heading",
+      "category": "seo",
+      "impact": "medium",
+      "gain": 0.2,
+      "scope": "page",
+      "pagesAffected": 1,
+      "examples": [
+        "https://www.northwind-outdoors.com/about"
+      ],
+      "owner": "content",
+      "pageGain": 2.6,
+      "message": "The page has two H1 headings: “About us” and “Our story”.",
+      "fix": "Keep one H1 that names the page topic. Change the other heading to an H2.",
+      "unscored": false
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.northwind-outdoors.com/",
+      "path": "/",
+      "pageType": "home",
+      "title": "Northwind Outdoors: gear for long trails",
+      "score": 71,
+      "geo": 58,
+      "seo": 84,
+      "grade": "C",
+      "lowConfidence": false,
+      "wordCount": 900,
+      "error": null,
+      "fixes": [
+        {
+          "id": "crawlers.answer",
+          "title": "Allow AI answer crawlers",
+          "gain": 18.4,
+          "category": "geo"
+        },
+        {
+          "id": "schema.organization",
+          "title": "Add Organization markup",
+          "gain": 4.1,
+          "category": "seo"
+        }
+      ],
+      "fixCount": 5
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/guides/pick-a-backpack",
+      "path": "/guides/pick-a-backpack",
+      "pageType": "article",
+      "title": "How to pick a backpack: sizes, fit and volume",
+      "score": 78,
+      "geo": 70,
+      "seo": 86,
+      "grade": "B",
+      "lowConfidence": false,
+      "wordCount": 2400,
+      "error": null,
+      "fixes": [
+        {
+          "id": "content.citations",
+          "title": "Cite your sources",
+          "gain": 6.2,
+          "category": "geo"
+        },
+        {
+          "id": "content.author",
+          "title": "Show the author",
+          "gain": 4.6,
+          "category": "geo"
+        },
+        {
+          "id": "schema.article",
+          "title": "Add Article markup",
+          "gain": 2.9,
+          "category": "seo"
+        }
+      ],
+      "fixCount": 3
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/guides/layering",
+      "path": "/guides/layering",
+      "pageType": "article",
+      "title": "Layering for cold weather",
+      "score": 74,
+      "geo": 66,
+      "seo": 82,
+      "grade": "C",
+      "lowConfidence": false,
+      "wordCount": 900,
+      "error": null,
+      "fixes": [
+        {
+          "id": "content.citations",
+          "title": "Cite your sources",
+          "gain": 5.8,
+          "category": "geo"
+        },
+        {
+          "id": "content.author",
+          "title": "Show the author",
+          "gain": 4.6,
+          "category": "geo"
+        },
+        {
+          "id": "schema.article",
+          "title": "Add Article markup",
+          "gain": 2.9,
+          "category": "seo"
+        },
+        {
+          "id": "content.statistics",
+          "title": "Add concrete numbers",
+          "gain": 2.4,
+          "category": "geo"
+        }
+      ],
+      "fixCount": 4
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/blog/winter-camping-checklist",
+      "path": "/blog/winter-camping-checklist",
+      "pageType": "article",
+      "title": "The winter camping checklist we actually use",
+      "score": 66,
+      "geo": 55,
+      "seo": 77,
+      "grade": "C",
+      "lowConfidence": false,
+      "wordCount": 900,
+      "error": null,
+      "fixes": [
+        {
+          "id": "content.citations",
+          "title": "Cite your sources",
+          "gain": 6.6,
+          "category": "geo"
+        },
+        {
+          "id": "content.author",
+          "title": "Show the author",
+          "gain": 1.6,
+          "category": "geo"
+        }
+      ],
+      "fixCount": 2
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/blog/ultralight-myths",
+      "path": "/blog/ultralight-myths",
+      "pageType": "article",
+      "title": "Seven ultralight myths",
+      "score": 62,
+      "geo": 49,
+      "seo": 75,
+      "grade": "C",
+      "lowConfidence": true,
+      "wordCount": 140,
+      "error": null,
+      "fixes": [
+        {
+          "id": "content.citations",
+          "title": "Cite your sources",
+          "gain": 7.1,
+          "category": "geo"
+        },
+        {
+          "id": "content.author",
+          "title": "Show the author",
+          "gain": 1.2,
+          "category": "geo"
+        }
+      ],
+      "fixCount": 2
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/products/trailhead-45l",
+      "path": "/products/trailhead-45l",
+      "pageType": "product",
+      "title": "Trailhead 45L Backpack",
+      "score": 58,
+      "geo": 44,
+      "seo": 72,
+      "grade": "D",
+      "lowConfidence": true,
+      "wordCount": 210,
+      "error": null,
+      "fixes": [
+        {
+          "id": "meta.description",
+          "title": "Add a meta description",
+          "gain": 4,
+          "category": "seo"
+        },
+        {
+          "id": "content.statistics",
+          "title": "Add concrete numbers",
+          "gain": 2,
+          "category": "geo"
+        }
+      ],
+      "fixCount": 2
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/products/summit-2p-tent",
+      "path": "/products/summit-2p-tent",
+      "pageType": "product",
+      "title": "Summit 2P Tent",
+      "score": 55,
+      "geo": 41,
+      "seo": 69,
+      "grade": "D",
+      "lowConfidence": true,
+      "wordCount": 180,
+      "error": null,
+      "fixes": [
+        {
+          "id": "meta.description",
+          "title": "Add a meta description",
+          "gain": 3.8,
+          "category": "seo"
+        }
+      ],
+      "fixCount": 1
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/products/backpacks",
+      "path": "/products/backpacks",
+      "pageType": "collection",
+      "title": "Backpacks",
+      "score": 47,
+      "geo": 30,
+      "seo": 64,
+      "grade": "D",
+      "lowConfidence": true,
+      "wordCount": 90,
+      "error": null,
+      "fixes": [
+        {
+          "id": "meta.description",
+          "title": "Add a meta description",
+          "gain": 3.3,
+          "category": "seo"
+        },
+        {
+          "id": "og.image.absolute",
+          "title": "Use an absolute og:image URL",
+          "gain": 0.6,
+          "category": "seo"
+        }
+      ],
+      "fixCount": 2
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/products/tents",
+      "path": "/products/tents",
+      "pageType": "collection",
+      "title": "Tents",
+      "score": 44,
+      "geo": 28,
+      "seo": 60,
+      "grade": "D",
+      "lowConfidence": true,
+      "wordCount": 85,
+      "error": null,
+      "fixes": [
+        {
+          "id": "meta.description",
+          "title": "Add a meta description",
+          "gain": 3.1,
+          "category": "seo"
+        },
+        {
+          "id": "og.image.absolute",
+          "title": "Use an absolute og:image URL",
+          "gain": 0.6,
+          "category": "seo"
+        }
+      ],
+      "fixCount": 2
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/about",
+      "path": "/about",
+      "pageType": "about",
+      "title": "About Northwind Outdoors",
+      "score": 91,
+      "geo": 88,
+      "seo": 94,
+      "grade": "A",
+      "lowConfidence": false,
+      "wordCount": 900,
+      "error": null,
+      "fixes": [
+        {
+          "id": "page.h1",
+          "title": "Use one clear H1 heading",
+          "gain": 2.6,
+          "category": "seo"
+        },
+        {
+          "id": "content.statistics",
+          "title": "Add concrete numbers",
+          "gain": 0.8,
+          "category": "geo"
+        }
+      ],
+      "fixCount": 2
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/legacy/size-chart.php?id=12",
+      "path": "/legacy/size-chart.php?id=12",
+      "pageType": null,
+      "title": null,
+      "score": 32,
+      "geo": 18,
+      "seo": 46,
+      "grade": "F",
+      "lowConfidence": true,
+      "wordCount": 40,
+      "error": null,
+      "fixes": [
+        {
+          "id": "page.lang",
+          "title": "Declare the page language",
+          "gain": 0.3,
+          "category": "seo"
+        },
+        {
+          "id": "meta.description",
+          "title": "Add a meta description",
+          "gain": 3.9,
+          "category": "seo"
+        }
+      ],
+      "fixCount": 2
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/stores/berlin",
+      "path": "/stores/berlin",
+      "pageType": "local-business",
+      "title": "Northwind Berlin store",
+      "score": null,
+      "geo": null,
+      "seo": null,
+      "grade": null,
+      "lowConfidence": false,
+      "wordCount": 900,
+      "error": "The page answered with HTTP 503 (Service Unavailable) three times.",
+      "fixes": [
+        {
+          "id": "schema.localbusiness",
+          "title": "Add LocalBusiness markup",
+          "gain": 15.6,
+          "category": "seo"
+        }
+      ],
+      "fixCount": 1
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/checkout/cart",
+      "path": "/checkout/cart",
+      "pageType": null,
+      "title": null,
+      "score": null,
+      "geo": null,
+      "seo": null,
+      "grade": null,
+      "lowConfidence": false,
+      "wordCount": 900,
+      "error": "The page has a noindex robots tag, so the audit skipped it.",
+      "fixes": [],
+      "fixCount": 0
+    }
+  ],
+  "crawlers": [
+    {
+      "token": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "purpose": "answer",
+      "surface": "ChatGPT search",
+      "weight": 3,
+      "robots": "blocked",
+      "firewall": "allowed",
+      "firewallAssessment": "200 for the bot and for the browser control.",
+      "verified": "Not seen in logs (7 days)"
+    },
+    {
+      "token": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "purpose": "user",
+      "surface": "ChatGPT, when a user shares a link",
+      "weight": 0,
+      "robots": "blocked",
+      "firewall": "allowed"
+    },
+    {
+      "token": "PerplexityBot",
+      "vendor": "Perplexity",
+      "purpose": "answer",
+      "surface": "Perplexity answers",
+      "weight": 2,
+      "robots": "blocked",
+      "firewall": "blocked",
+      "firewallAssessment": "403 for the bot, 200 for the browser control: user-agent block.",
+      "verified": "Blocked: 41 requests answered 403"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "purpose": "answer",
+      "surface": "Claude search",
+      "weight": 2,
+      "robots": "blocked",
+      "firewall": "not-tested"
+    },
+    {
+      "token": "Googlebot",
+      "vendor": "Google",
+      "purpose": "search",
+      "surface": "Google Search and AI Overviews",
+      "weight": 3,
+      "robots": "allowed",
+      "firewall": "allowed",
+      "verified": "Verified: 1,204 requests from Google IP ranges"
+    },
+    {
+      "token": "Bingbot",
+      "vendor": "Microsoft",
+      "purpose": "search",
+      "surface": "Bing and Copilot",
+      "weight": 2,
+      "robots": "allowed",
+      "firewall": "unknown",
+      "firewallAssessment": "The probe timed out after 10 s."
+    },
+    {
+      "token": "GPTBot",
+      "vendor": "OpenAI",
+      "purpose": "training",
+      "surface": "Model training",
+      "weight": 0,
+      "robots": "blocked",
+      "firewall": "not-tested"
+    },
+    {
+      "token": "Applebot-Extended",
+      "vendor": "Apple",
+      "purpose": "training",
+      "surface": "Apple Intelligence training",
+      "weight": 0,
+      "robots": "unknown",
+      "firewall": "not-tested"
+    },
+    {
+      "token": "Perplexity-User",
+      "vendor": "Perplexity",
+      "purpose": "user",
+      "surface": "Perplexity, when a user asks about a page",
+      "weight": 0,
+      "robots": "allowed",
+      "firewall": "not-tested"
+    },
+    {
+      "token": "Claude-User",
+      "vendor": "Anthropic",
+      "purpose": "user",
+      "surface": "Claude, when a user shares a link",
+      "weight": 0,
+      "robots": "allowed",
+      "firewall": "not-tested"
+    },
+    {
+      "token": "ClaudeBot",
+      "vendor": "Anthropic",
+      "purpose": "training",
+      "surface": "Model training",
+      "weight": 0,
+      "robots": "blocked",
+      "firewall": "not-tested"
+    },
+    {
+      "token": "Google-Extended",
+      "vendor": "Google",
+      "purpose": "training",
+      "surface": "Gemini training",
+      "weight": 0,
+      "robots": "allowed",
+      "firewall": "not-tested"
+    },
+    {
+      "token": "CCBot",
+      "vendor": "Common Crawl",
+      "purpose": "training",
+      "surface": "Open web dataset",
+      "weight": 0,
+      "robots": "blocked",
+      "firewall": "not-tested"
+    }
+  ],
+  "share": [
+    {
+      "url": "https://www.northwind-outdoors.com/",
+      "path": "/",
+      "title": "Northwind Outdoors: gear for long trails",
+      "description": "Backpacks, tents and layers tested on long trails by our own staff, from the Alps to the Pacific Crest Trail. Free returns for 60 days, repairs for life and fitting advice in every store.",
+      "image": "https://cdn.northwind-outdoors.com/og/home-1200x630.jpg",
+      "twitterImage": "https://cdn.northwind-outdoors.com/og/home-square-800.jpg",
+      "twitterCard": "summary_large_image",
+      "siteName": "Northwind Outdoors",
+      "imageNote": "1200 × 630, image/jpeg, 184 KB",
+      "imageStatus": "pass"
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/products/trailhead-45l",
+      "path": "/products/trailhead-45l",
+      "title": "Trailhead 45L Backpack",
+      "description": "A 45 litre pack for long weekends: 1.2 kg, adjustable torso, rain cover included.",
+      "image": "https://cdn.northwind-outdoors.com/og/products/trailhead-45l-800.jpg",
+      "twitterImage": null,
+      "twitterCard": "summary",
+      "siteName": "Northwind Outdoors",
+      "imageNote": "800 × 600, image/jpeg: smaller than 1200 × 630, so some networks show a small card",
+      "imageStatus": "partial"
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/blog/winter-camping-checklist",
+      "path": "/blog/winter-camping-checklist",
+      "title": "The winter camping checklist we actually use",
+      "description": "Everything we pack for nights below zero, and the three things we always leave at home.",
+      "image": "http://www.northwind-outdoors.com/media/blog/winter-camping.jpg",
+      "twitterImage": null,
+      "twitterCard": "summary_large_image",
+      "siteName": "Northwind Outdoors",
+      "imageNote": "The image URL uses http, not https",
+      "imageStatus": "fail"
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/guides/layering",
+      "path": "/guides/layering",
+      "title": "Layering for cold weather",
+      "description": null,
+      "image": null,
+      "twitterImage": null,
+      "twitterCard": null,
+      "siteName": null,
+      "imageNote": "No og:image tag",
+      "imageStatus": "fail"
+    },
+    {
+      "url": "https://www.northwind-outdoors.com/stores/berlin",
+      "path": "/stores/berlin",
+      "title": "Northwind Berlin store – Ausrüstung für lange Touren",
+      "description": "Unser Laden in Berlin-Kreuzberg: Rucksäcke anpassen lassen, Zelte testen und Reparaturen am selben Tag.",
+      "image": "https://cdn.northwind-outdoors.com/og/default-share.png",
+      "twitterImage": null,
+      "twitterCard": "summary_large_image",
+      "siteName": "Northwind Outdoors",
+      "imageNote": null,
+      "imageStatus": null
+    }
+  ],
+  "duplicates": [
+    {
+      "field": "title",
+      "label": "Title",
+      "value": "Northwind Outdoors",
+      "pages": [
+        "https://www.northwind-outdoors.com/products/backpacks",
+        "https://www.northwind-outdoors.com/products/tents",
+        "https://www.northwind-outdoors.com/checkout/cart"
+      ]
+    },
+    {
+      "field": "description",
+      "label": "Description",
+      "value": "Shop backpacks, tents and outdoor clothing at Northwind Outdoors. Free shipping on orders over 50 EUR and free returns for 60 days.",
+      "pages": [
+        "https://www.northwind-outdoors.com/products/backpacks",
+        "https://www.northwind-outdoors.com/products/tents",
+        "https://www.northwind-outdoors.com/about",
+        "https://www.northwind-outdoors.com/checkout/cart"
+      ]
+    },
+    {
+      "field": "description",
+      "label": "Description",
+      "value": "Read our latest guide.",
+      "pages": [
+        "https://www.northwind-outdoors.com/guides/layering",
+        "https://www.northwind-outdoors.com/blog/ultralight-myths"
+      ]
+    },
+    {
+      "field": "ogImage",
+      "label": "og:image",
+      "value": "https://cdn.northwind-outdoors.com/og/default-share.png",
+      "pages": [
+        "https://www.northwind-outdoors.com/products/backpacks",
+        "https://www.northwind-outdoors.com/products/tents",
+        "https://www.northwind-outdoors.com/about",
+        "https://www.northwind-outdoors.com/stores/berlin",
+        "https://www.northwind-outdoors.com/checkout/cart",
+        "https://www.northwind-outdoors.com/blog/ultralight-myths",
+        "https://www.northwind-outdoors.com/legacy/size-chart.php?id=12"
+      ]
+    }
+  ],
+  "links": {
+    "pagesAnalyzed": 12,
+    "internalLinks": 214,
+    "orphans": [
+      "https://www.northwind-outdoors.com/legacy/size-chart.php?id=12",
+      "https://www.northwind-outdoors.com/stores/berlin"
+    ],
+    "genericAnchors": [
+      {
+        "text": "Read more",
+        "count": 14,
+        "examples": [
+          {
+            "from": "https://www.northwind-outdoors.com/",
+            "to": "https://www.northwind-outdoors.com/guides/layering"
+          },
+          {
+            "from": "https://www.northwind-outdoors.com/",
+            "to": "https://www.northwind-outdoors.com/blog/ultralight-myths"
+          },
+          {
+            "from": "https://www.northwind-outdoors.com/blog/winter-camping-checklist",
+            "to": "https://www.northwind-outdoors.com/guides/pick-a-backpack"
+          }
+        ]
+      },
+      {
+        "text": "Mehr erfahren",
+        "count": 4,
+        "examples": [
+          {
+            "from": "https://www.northwind-outdoors.com/stores/berlin",
+            "to": "https://www.northwind-outdoors.com/about"
+          }
+        ]
+      },
+      {
+        "text": "click here",
+        "count": 2,
+        "examples": [
+          {
+            "from": "https://www.northwind-outdoors.com/about",
+            "to": "https://www.northwind-outdoors.com/stores/berlin"
+          }
+        ]
+      }
+    ],
+    "emptyAnchors": 3,
+    "brokenTargets": [
+      {
+        "to": "https://www.northwind-outdoors.com/guides/sleeping-bags-2019",
+        "status": "404",
+        "from": [
+          "https://www.northwind-outdoors.com/guides/layering",
+          "https://www.northwind-outdoors.com/blog/winter-camping-checklist"
+        ]
+      }
+    ],
+    "redirectTargets": [
+      {
+        "to": "https://www.northwind-outdoors.com/shop",
+        "finalUrl": "https://www.northwind-outdoors.com/products/backpacks",
+        "from": [
+          "https://www.northwind-outdoors.com/",
+          "https://www.northwind-outdoors.com/about",
+          "https://www.northwind-outdoors.com/guides/pick-a-backpack"
+        ]
+      }
+    ],
+    "topInlinks": [
+      {
+        "url": "https://www.northwind-outdoors.com/",
+        "count": 11
+      },
+      {
+        "url": "https://www.northwind-outdoors.com/products/backpacks",
+        "count": 9
+      },
+      {
+        "url": "https://www.northwind-outdoors.com/guides/pick-a-backpack",
+        "count": 7
+      },
+      {
+        "url": "https://www.northwind-outdoors.com/products/tents",
+        "count": 6
+      },
+      {
+        "url": "https://www.northwind-outdoors.com/about",
+        "count": 4
+      },
+      {
+        "url": "https://www.northwind-outdoors.com/blog/ultralight-myths",
+        "count": 2
+      }
+    ]
+  },
+  "hreflang": {
+    "pagesWithHreflang": 0,
+    "pairsChecked": 0,
+    "missingReturn": [],
+    "brokenTargets": []
+  },
+  "webVitals": {
+    "level": "origin",
+    "formFactor": "Phone",
+    "period": "28 days to 2 Nov 2026",
+    "metrics": [
+      {
+        "name": "LCP",
+        "label": "Largest Contentful Paint",
+        "p75": "2.3 s",
+        "rating": "good"
+      },
+      {
+        "name": "INP",
+        "label": "Interaction to Next Paint",
+        "p75": "540 ms",
+        "rating": "poor"
+      },
+      {
+        "name": "CLS",
+        "label": "Cumulative Layout Shift",
+        "p75": "0.14",
+        "rating": "needs-improvement"
+      },
+      {
+        "name": "FCP",
+        "label": "First Contentful Paint",
+        "p75": "1.6 s",
+        "rating": "good"
+      },
+      {
+        "name": "TTFB",
+        "label": "Time to First Byte",
+        "p75": "0.7 s",
+        "rating": "good"
+      }
+    ]
+  },
+  "whatIf": {
+    "score": 79,
+    "grade": "B",
+    "geo": 70,
+    "seo": 88,
+    "applied": [],
+    "placeholders": 0,
+    "stillOpen": [],
+    "pages": 11,
+    "note": "An estimate: each page was scored again with its patches pasted into a copy in memory. Nothing on the site changed. Fill in the TODO values of the patches for this result."
+  },
+  "notes": [
+    "The audit stopped at 13 pages, the page limit of this run.",
+    "2 pages failed to load. The site scores do not include them.",
+    "The firewall probe ran from one IP address in eu-central."
+  ],
+  "methodology": [
+    "The overall score is the mean of two sub-scores. The SEO score measures classic search signals: titles, descriptions, canonical URLs, Open Graph tags and structured data.",
+    "The GEO score measures how easily AI answer engines can find, read and quote the content. It looks at depth, structure, citations, statistics, freshness and authorship.",
+    "Access gates multiply the GEO score. When AI crawlers are blocked, good content cannot help, so the GEO score drops with the access credit.",
+    "For a site, each fix shows the mean gain on the affected pages. Gains of separate fixes do not always add up exactly."
+  ],
+  "rootRedirect": {
+    "chain": [
+      {
+        "url": "https://www.northwind-outdoors.com/",
+        "status": 307
+      },
+      {
+        "url": "https://www.northwind-outdoors.com/en",
+        "status": 200
+      }
+    ],
+    "finalUrl": "https://www.northwind-outdoors.com/en",
+    "verdict": "warn",
+    "note": "The root URL redirects to /en with a temporary 307. Search engines can keep / in the index. Use 301 or 308 when the language folder does not change."
+  },
+  "locales": [
+    {
+      "locale": "en",
+      "pages": 9
+    },
+    {
+      "locale": "de",
+      "pages": 3
+    },
+    {
+      "locale": "fr",
+      "pages": 1
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How to benchmark AI agents against real data</title>
+  <meta name="description" content="A test article. Its date and author appear only as plain text in the header, in the markup that a common blog layout uses.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://example.com/blog/benchmark-agents">
+  <meta property="og:title" content="How to benchmark AI agents against real data">
+</head>
+<body>
+  <!-- The header markup copies the structure of a real blog layout: no <time>, no rel="author",
+       the date is a plain paragraph and the byline is a link to a community profile. -->
+  <article class="reader-view-content-container">
+    <div class="reader-content">
+      <h1 class="transition-all mx-auto max-w-2xl">How to benchmark AI agents against real data</h1>
+      <div class="flex items-center space-x-2 mb-4 flex-wrap transition-all mx-auto max-w-2xl"><div class="not-prose"><ul class="flex space-x-2"><li class="!mb-0"><span class=""><a class="flex space-x-2 items-center" href="/community/profiles/12345"><div class="inline-block w-6 h-6 border border-primary rounded-full overflow-hidden bg-red"></div><span class="text-sm font-semibold">Jane Doe</span></a></span></li></ul></div><p class="text-sm text-secondary m-0">Oct 28, 2026</p><ul class="m-0 p-0 list-none text-sm flex flex-wrap gap-1"><li class="p-0"><span class=""><a class="" href="/blog/engineering">Engineering</a></span>, </li><li class="p-0"><span class=""><a class="" href="/blog/ai">AI</a></span></li></ul></div>
+      <div class="reader-content-container">
+        <p>Teams that run agents in production need a way to compare models, prompts and harnesses on the same task. A benchmark gives that comparison a fixed answer key, so a change can be measured instead of guessed.</p>
+        <p>This test article describes the general approach in plain terms. It exists only so that the audit has a realistic page to read: a header with a byline and a date, followed by sections with headings, paragraphs and an ordered list.</p>
+        <h2>Define the answer key</h2>
+        <p>The answer key is the list of results that count as correct. It is the hardest part of a benchmark, because the criteria must match the complexity of the real task. Simple yes or no checks rarely do.</p>
+        <p>A judge model that only answers whether an output is helpful gives little signal. Concrete, countable criteria give more.</p>
+        <h3>A first approach</h3>
+        <p>Start with one task that has clear answers, and record which runs succeed and which fail. Change one variable at a time: the model, the effort level or the harness.</p>
+        <ol><li>Take one representative task.</li><li>Freeze a copy of its input.</li><li>Let people produce the reference answers.</li><li>Run each agent configuration on the frozen copy.</li><li>Compare each result with the reference answers.</li></ol>
+        <p>Repeat the runs, because agent output varies from run to run. Report the spread, not only the mean.</p>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

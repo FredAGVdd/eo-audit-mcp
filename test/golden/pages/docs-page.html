@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Authentication - Northwind Partner API documentation</title>
+<meta name="description" content="Get an API key, send it in the Authorization header and renew it before it expires. Examples for curl and JavaScript.">
+<link rel="canonical" href="https://www.example.com/docs/api/authentication">
+<meta property="og:title" content="Authentication - Partner API">
+<meta property="og:image" content="https://www.example.com/media/docs-og.png">
+</head>
+<body>
+<header class="docs-header"><a href="/docs">Partner API</a> <input type="search" placeholder="Search the docs"></header>
+<div class="docs-layout">
+  <nav class="sidebar" aria-label="Documentation">
+    <ul>
+      <li><a href="/docs/api/overview">Overview</a></li>
+      <li><a href="/docs/api/authentication" aria-current="page">Authentication</a></li>
+      <li><a href="/docs/api/rate-limits">Rate limits</a></li>
+      <li><a href="/docs/api/players">Players</a></li>
+      <li><a href="/docs/api/campaigns">Campaigns</a></li>
+      <li><a href="/docs/api/webhooks">Webhooks</a></li>
+      <li><a href="/docs/api/errors">Errors</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Authentication</h1>
+    <p>The Partner API uses API keys to identify your application. Each request must contain a valid key in the <code>Authorization</code> header. A request without a key, or with an expired key, gets the status <code>401 Unauthorized</code>.</p>
+
+    <h2>Get an API key</h2>
+    <ol>
+      <li>Sign in to the partner portal with your company account.</li>
+      <li>Open <strong>Applications</strong> and select your application.</li>
+      <li>Click <strong>Create key</strong>. Give the key a name, for example the name of the server that uses it.</li>
+      <li>Copy the key. The portal shows the full key only once.</li>
+    </ol>
+    <p>Each application can have up to five active keys. Use a different key for each environment, so that you can revoke one key without an effect on the others.</p>
+
+    <h2>Send the key</h2>
+    <p>Put the key in the <code>Authorization</code> header with the <code>Bearer</code> scheme. Do not put the key in the URL: URLs end up in server logs and in the history of the browser.</p>
+    <pre><code>curl https://api.example.com/v2/campaigns \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+    <pre><code>const res = await fetch("https://api.example.com/v2/campaigns", {
+  headers: { Authorization: `Bearer ${process.env.PARTNER_API_KEY}` },
+});</code></pre>
+
+    <h2>Key lifetime and renewal</h2>
+    <p>A key is valid for 365 days. Thirty days before the end date, the portal sends an email to the owners of the application. Create a new key, deploy it to your servers, and then revoke the old key. During this period, the two keys work at the same time.</p>
+    <table>
+      <tr><th>Event</th><th>Result</th></tr>
+      <tr><td>The key expires</td><td>Requests get <code>401</code> with the error code <code>key_expired</code>.</td></tr>
+      <tr><td>You revoke the key</td><td>Requests get <code>401</code> with the error code <code>key_revoked</code> within one minute.</td></tr>
+      <tr><td>The key leaks</td><td>Revoke it at once and create a new key. Tell our security team.</td></tr>
+    </table>
+
+    <h2>Scopes</h2>
+    <p>A key has one or more scopes. A scope limits the endpoints that the key can call. For example, a key with the scope <code>players:read</code> can read player profiles, but it cannot change them. Give each key only the scopes that your application needs. The <a href="/docs/api/errors">errors page</a> lists the error that a request gets when its key does not have the necessary scope.</p>
+
+    <h2>Common problems</h2>
+    <p>Most authentication errors come from a missing space after <code>Bearer</code>, from a key that has a line break at the end, or from a key of the test environment that a production server uses. Check these three things before you contact support.</p>
+    <nav class="pager"><a href="/docs/api/overview">Previous: Overview</a> <a href="/docs/api/rate-limits">Next: Rate limits</a></nav>
+  </main>
+</div>
+<footer><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Example Co
+
+> Example Co publishes practical guides on generative engine optimization (GEO) and classic SEO for small teams.
+
+Everything here is free to read and reuse with attribution.
+
+## Guides
+
+- [A Practical Guide to GEO](https://example.com/blog/geo-guide.md): Structured data, sections and crawler access
+- [llms.txt explained](https://example.com/blog/llms-txt.md): How to write an llms.txt file
+
+## Docs
+
+- [API reference](https://example.com/docs/api.md)
+
+## Optional
+
+- [Company history](https://example.com/about.md): Background on the team

@@ -1,0 +1,29 @@
+# Acme Analytics
+
+> Acme Analytics is an open-source product analytics platform. This file contains the full text of the documentation, concatenated for LLM consumption.
+
+## Getting started
+
+Install the JavaScript snippet on every page you want to track. The snippet loads asynchronously and never blocks rendering.
+
+```html
+<script src="https://cdn.acme.example/acme.js" async></script>
+```
+
+Once installed, page views are captured automatically. Custom events can be sent with `acme.capture("signup")`.
+
+## Feature flags
+
+Feature flags let you roll out changes to a percentage of users. Flags are evaluated locally when the SDK has fetched the flag definitions, so evaluation adds no network latency.
+
+### Multivariate flags
+
+A multivariate flag returns one of several string variants. Use them for A/B/n experiments.
+
+## Privacy
+
+Acme never stores raw IP addresses. Session recordings mask all input fields by default.
+
+## API
+
+All endpoints accept a personal API key in the `Authorization: Bearer` header. Rate limits are 240 requests per minute per key.

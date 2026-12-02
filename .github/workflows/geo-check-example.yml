@@ -1,0 +1,34 @@
+# An example of the EO audit action. It runs only when you start it manually.
+# The CI workflow does not use it, because the audit needs the network.
+name: GEO check (example)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: The URL to audit
+        required: true
+        default: https://example.com/
+
+permissions:
+  contents: read
+
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Audit the URL
+        id: geo
+        uses: ./
+        with:
+          urls: ${{ inputs.url }}
+          min-geo: "40"
+          min-seo: "60"
+
+      - name: Show the result
+        if: always()
+        env:
+          RESULT: ${{ steps.geo.outputs.result }}
+        run: echo "The EO audit result is $RESULT."

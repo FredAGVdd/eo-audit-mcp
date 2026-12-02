@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Feature toggles | Example Docs</title>
+  <meta name="description" content="A test documentation page. It has an article element with a time element and og:type article, as some documentation frameworks render them.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://example.com/docs/feature-toggles">
+</head>
+<body>
+  <!-- The layout copies the structure of a real documentation site: a sidebar, one <article>
+       with a "last updated" <time> element, and reference sections with code and tables. -->
+  <header><nav><a href="/">Home</a> <a href="/docs">Docs</a> <a href="/pricing">Pricing</a></nav></header>
+  <aside class="sidebar"><ul><li><a href="/docs/start">Start</a></li><li><a href="/docs/feature-toggles">Feature toggles</a></li></ul></aside>
+  <article class="docs-content">
+    <h1>Feature toggles</h1>
+    <p class="last-updated">Last updated <time datetime="2026-09-01">1 September 2026</time></p>
+    <p>A feature toggle turns a part of the product on or off for a group of users. This page describes how to create a toggle, how to give it a rollout percentage and how to read it in code. Each section has an example that you can copy into your project.</p>
+    <h2>Create a toggle</h2>
+    <p>Open the toggles page and select the new toggle button. Give the toggle a key, a name and a description. The key is the value that the code reads, so keep it short and do not change it after the release. The name and the description are for the people on your team.</p>
+    <pre><code>const enabled = client.isEnabled("new-checkout");</code></pre>
+    <h2>Set the rollout</h2>
+    <p>The rollout sets the share of users that see the feature. Start with a small group, look at the metrics, and then increase the share in steps. The toggle gives the same result to the same user, so a user does not see the feature appear and disappear.</p>
+    <table>
+      <tr><th>Option</th><th>Effect</th></tr>
+      <tr><td>Off</td><td>No user sees the feature.</td></tr>
+      <tr><td>Partial</td><td>A share of the users sees the feature.</td></tr>
+      <tr><td>On</td><td>All users see the feature.</td></tr>
+    </table>
+    <blockquote class="callout callout-tip"><p>Remove a toggle from the code when the rollout is complete, so that old toggles do not collect in the project.</p></blockquote>
+    <h2>Read a toggle in code</h2>
+    <p>Each client library has a function that reads the value of a toggle for the current user. The function returns the default value when the service is not available, so the product keeps working. Read the toggle once per request and keep the value in a variable, because each call can send a network request.</p>
+    <p>The libraries also send an event each time the code reads a toggle. Use these events to see which users saw the feature and to compare the metrics of the two groups.</p>
+  </article>
+  <footer><p>Copyright Example Co</p></footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Broken JSON-LD example page</title>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "Article", "headline": "Oops", }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "Organization", "name": "Example Co", "url": "https://example.com/" }
+  </script>
+</head>
+<body>
+  <h1>Broken JSON-LD</h1>
+  <p>One block above is invalid JSON, the other is fine.</p>
+</body>
+</html>

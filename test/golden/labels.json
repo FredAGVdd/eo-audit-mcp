@@ -1,0 +1,199 @@
+{
+  "now": "2026-11-01T12:00:00Z",
+  "pages": [
+    {
+      "file": "pages/home-marketing.html",
+      "url": "https://www.example.com/",
+      "pageType": "home",
+      "checks": {
+        "content.depth": "pass",
+        "content.sections": "pass",
+        "content.structure": "absent",
+        "content.freshness": "absent",
+        "content.author": "absent",
+        "content.citations": "absent",
+        "page.h1": "pass",
+        "page.lang": "pass"
+      }
+    },
+    {
+      "file": "pages/home-portal.html",
+      "url": "https://example.net/",
+      "pageType": "home",
+      "note": "A home page that is a list of links: no depth, sections or structure check.",
+      "checks": {
+        "content.depth": "absent",
+        "content.sections": "absent",
+        "content.structure": "absent",
+        "content.freshness": "absent"
+      }
+    },
+    {
+      "file": "pages/news-article-long.html",
+      "url": "https://www.example.org/news/2026/10/28/council-approves-harbour-tram-line",
+      "pageType": "article",
+      "checks": {
+        "content.depth": "pass",
+        "content.sections": "pass",
+        "content.structure": "absent",
+        "content.freshness": "pass",
+        "content.author": "pass",
+        "content.citations": "applies",
+        "schema.article.props": "applies"
+      }
+    },
+    {
+      "file": "pages/news-short-post.html",
+      "url": "https://www.example.com/news/server-maintenance-moved-to-thursday",
+      "pageType": "article",
+      "note": "A short news post (about 120 words) with a visible date and no article markup.",
+      "checks": {
+        "content.depth": "fail",
+        "content.freshness": "pass",
+        "content.author": "applies",
+        "content.structure": "absent"
+      }
+    },
+    {
+      "file": "pages/news-index.html",
+      "url": "https://www.example.org/news",
+      "pageType": "index",
+      "checks": {
+        "content.depth": "absent",
+        "content.sections": "absent",
+        "content.structure": "absent",
+        "content.freshness": "absent",
+        "content.author": "absent"
+      }
+    },
+    {
+      "file": "pages/forum-category.html",
+      "url": "https://forum.example.com/forums/general-discussion.12/",
+      "pageType": "index",
+      "note": "A forum category (a list of threads) with DiscussionForumPosting markup for the list page itself.",
+      "checks": {
+        "content.depth": "absent",
+        "content.sections": "absent",
+        "content.freshness": "absent",
+        "content.author": "absent"
+      }
+    },
+    {
+      "file": "pages/forum-thread.html",
+      "url": "https://forum.example.com/threads/best-opening-strategy-for-new-players.4821/",
+      "pageType": "discussion",
+      "checks": {
+        "content.sections": "absent",
+        "content.structure": "absent",
+        "content.citations": "absent",
+        "content.freshness": "applies",
+        "content.author": "applies"
+      }
+    },
+    {
+      "file": "pages/product-game.html",
+      "url": "https://www.example.com/games/iron-meridian",
+      "pageType": "product",
+      "checks": {
+        "content.depth": "pass",
+        "content.sections": "pass",
+        "content.structure": "applies",
+        "content.freshness": "absent",
+        "content.author": "absent",
+        "content.citations": "absent"
+      }
+    },
+    {
+      "file": "pages/docs-page.html",
+      "url": "https://www.example.com/docs/api/authentication",
+      "pageType": "docs",
+      "checks": {
+        "content.depth": "pass",
+        "content.sections": "pass",
+        "content.structure": "applies",
+        "content.freshness": "absent",
+        "content.author": "absent"
+      }
+    },
+    {
+      "file": "pages/support-help.html",
+      "url": "https://www.example.com/support/articles/reset-your-password",
+      "pageType": "other",
+      "note": "A short help article. It keeps the depth check.",
+      "checks": {
+        "content.depth": "fail",
+        "content.freshness": "absent",
+        "content.author": "absent"
+      }
+    },
+    {
+      "file": "pages/privacy-policy.html",
+      "url": "https://www.example.com/privacy",
+      "pageType": "other",
+      "note": "A legal page: no depth and no structure check.",
+      "checks": {
+        "content.depth": "absent",
+        "content.structure": "absent",
+        "content.freshness": "absent",
+        "content.author": "absent"
+      }
+    },
+    {
+      "file": "pages/terms-of-service.html",
+      "url": "https://www.example.com/terms-of-service",
+      "pageType": "other",
+      "note": "A legal page: no depth and no structure check.",
+      "checks": {
+        "content.depth": "absent",
+        "content.structure": "absent",
+        "content.freshness": "absent"
+      }
+    },
+    {
+      "file": "pages/video-page.html",
+      "url": "https://www.example.com/videos/winter-update-trailer",
+      "pageType": "video",
+      "note": "An embedded YouTube player and a description of about 40 words.",
+      "checks": {
+        "content.depth": "applies",
+        "content.sections": "absent",
+        "content.structure": "absent",
+        "content.freshness": "absent",
+        "content.author": "absent"
+      }
+    },
+    {
+      "file": "pages/event.html",
+      "url": "https://www.example.com/events/spring-cup-2027",
+      "pageType": "event",
+      "checks": {
+        "content.sections": "absent",
+        "content.freshness": "absent",
+        "content.author": "absent",
+        "schema.event.props": "applies"
+      }
+    },
+    {
+      "file": "pages/recipe.html",
+      "url": "https://www.example.net/recipes/rabbit-stew-with-red-wine",
+      "pageType": "recipe",
+      "checks": {
+        "content.sections": "pass",
+        "content.freshness": "applies",
+        "content.author": "absent",
+        "content.citations": "absent"
+      }
+    },
+    {
+      "file": "pages/changelog.html",
+      "url": "https://www.example.com/changelog",
+      "pageType": "changelog",
+      "checks": {
+        "content.sections": "pass",
+        "content.freshness": "pass",
+        "content.author": "absent",
+        "content.citations": "absent"
+      }
+    }
+  ]
+}
