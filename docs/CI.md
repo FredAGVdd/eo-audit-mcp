@@ -291,7 +291,7 @@ jobs:
     if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: FredAGVdd/eo-audit-mcp@main
+      - uses: FredAGVdd/eo-audit-mcp@v0.1.0
         with:
           urls: |
             ${{ github.event.deployment_status.environment_url }}
@@ -300,7 +300,7 @@ jobs:
           min-seo: "70"
 ```
 
-Replace `@main` with a tag or a commit SHA. Then a change in this repository does not change your pipeline.
+The example uses the release tag `v0.1.0`. Use a release tag or a commit SHA, not `@main`. Then a change in this repository does not change your pipeline.
 The file `.github/workflows/geo-check-example.yml` in this repository is an example that you start manually.
 
 ### Requirements and limits
