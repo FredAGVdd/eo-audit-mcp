@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.FredAGVdd/eo-audit-mcp",
+  "description": "Audits web pages for classic search (SEO), AI answer engines (GEO) and link previews, with fixes.",
+  "repository": {
+    "url": "https://github.com/FredAGVdd/eo-audit-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "eo-audit-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

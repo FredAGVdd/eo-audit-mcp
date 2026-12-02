@@ -1,6 +1,7 @@
 {
   "name": "eo-audit-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.FredAGVdd/eo-audit-mcp",
   "description": "MCP server for engine optimization (EO): audits a web page for classic search (SEO), AI answer engines (GEO) and social link previews, with ranked fixes, ready-to-paste patches and a what-if score.",
   "type": "module",
   "license": "MIT",
