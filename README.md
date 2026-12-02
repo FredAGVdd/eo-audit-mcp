@@ -3,6 +3,7 @@
 [![CI](https://github.com/FredAGVdd/eo-audit-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/FredAGVdd/eo-audit-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-black)](https://modelcontextprotocol.io)
+[![eo-audit-mcp MCP server](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp/badges/score.svg)](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp)
 
 **EO** stands for *engine optimization*: everywhere a page gets discovered, not just one channel. eo-audit-mcp is an MCP server that checks the basics that let classic search (SEO), AI answer engines (GEO) and social and chat link previews find, read and show a web page: can crawlers reach it, can they read it, is there enough on it, is the markup in order. Give your agent a URL; it gets back the problems it found, ranked by points on its own score, with a fix for each item.
 
@@ -36,6 +37,7 @@ _A real Claude Code session, recorded with `scripts/record-session.mjs` against 
 - [What it checks](#what-it-checks)
 - [EO audit of a whole site](#eo-audit-of-a-whole-site)
 - [See it work](#see-it-work)
+- [Try it on Glama](#try-it-on-glama)
 - [Quick start](#quick-start)
 - [Ready-to-paste fixes](#ready-to-paste-fixes)
 - [In CI](#in-ci)
@@ -105,6 +107,12 @@ The patches fix access and markup. What's left is the writing: the article still
 Add `--html reports/` to the `check` command (or `htmlReport: true` in the MCP tools, or `html-report: true` in the GitHub Action). You get one file that you can mail around or attach to a PR. It has the scores, a fix plan you can filter and tick off as you go, every patch with copy and download buttons, a sortable page table, and the crawler picture, in light or dark. It needs no network and makes no outside requests, so it's safe to open anywhere.
 
 ![The HTML report of a made-up site: score ring, sub-scores, access gates and the fix plan](docs/assets/html-report.png)
+
+## Try it on Glama
+
+Want to look before you install? eo-audit-mcp is [listed on Glama](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp). There you can browse its tools and their inputs, check its quality score, and try it in the browser with [MCP Inspector](https://glama.ai/mcp/inspector).
+
+[![eo-audit-mcp MCP server](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp/badges/card.svg)](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp)
 
 ## Quick start
 
