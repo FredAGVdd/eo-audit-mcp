@@ -5,7 +5,7 @@
  * returns it as a structured tool error, and the server does not crash.
  */
 
-import { findBlocked, findDnsFailure, guardedDispatcher, isBlockedHost } from "./net-guard.js";
+import { findBlocked, findDnsFailure, guardedDispatcher, guardedFetch, isBlockedHost } from "./net-guard.js";
 import { VERSION } from "./version.js";
 import { detectEdge, type EdgeName } from "./crawlers/edge.js";
 
@@ -236,7 +236,7 @@ export async function fetchGuarded(
     if (isBlockedHost(hop.hostname)) throw blockedError(hop);
     let res: Response;
     try {
-      res = await fetch(hop, init);
+      res = await guardedFetch(hop, init);
     } catch (err) {
       // A blocked DNS name and a DNS name that does not resolve give the same error,
       // so the error does not tell which internal names exist.

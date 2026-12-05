@@ -124,7 +124,7 @@ eo-audit-mcp is also [listed on mcprush](https://mcprush.com/to/eo-audit-mcp?ref
 
 ## Quick start
 
-You need Node.js 20.18 or later.
+You need Node.js 22.19 or later.
 
 **Claude Code**
 
@@ -276,6 +276,6 @@ npm run coverage
 npm run typecheck
 ```
 
-CI runs on Node 20, 22 and 24.
+CI runs on Node 22, 24 and 26.
 
 MIT © Frederik Vandendriessche

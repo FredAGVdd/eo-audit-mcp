@@ -1,6 +1,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { LookupAddress } from "node:dns";
+import { Agent } from "undici";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   AuditError,
@@ -11,9 +12,11 @@ import {
 import {
   BlockedAddressError,
   createGuardedLookup,
+  fetchForAgent,
   findBlocked,
   findDnsFailure,
   guardedDispatcher,
+  guardedFetch,
   isBlockedAddress,
   isBlockedHost,
   isLoopbackAddress,
@@ -424,5 +427,26 @@ describe("guarded dispatcher on a real socket (loopback only)", () => {
   it("connects to the same server with the policy off", async () => {
     const r = await fetchText(`http://127.0.0.1:${port}/`, OFF);
     expect(r.body).toBe("<html>local</html>");
+  });
+
+  it("sends a request with an undici Agent through guardedFetch (no UND_ERR_INVALID_ARG)", async () => {
+    const agent = new Agent();
+    try {
+      const res = await guardedFetch(`http://127.0.0.1:${port}/`, { dispatcher: agent as unknown as RequestInit["dispatcher"] });
+      expect(await res.text()).toBe("<html>local</html>");
+    } finally {
+      await agent.close();
+    }
+  });
+});
+
+describe("fetchForAgent", () => {
+  it("gives the fetch of the undici package for the native fetch of Node", () => {
+    expect(fetchForAgent()).not.toBe(globalThis.fetch);
+  });
+
+  it("gives the replacement when a test or the recorder replaced the global fetch", () => {
+    const stub = stubFetch(() => new Response("x"));
+    expect(fetchForAgent()).toBe(stub);
   });
 });

@@ -9,7 +9,7 @@ eo-audit-mcp is an early prototype. Issues and pull requests are welcome.
 
 ## Set up
 
-You need Node.js 20.18.1 or later.
+You need Node.js 22.19.0 or later.
 
 ```bash
 npm ci               # also builds dist/

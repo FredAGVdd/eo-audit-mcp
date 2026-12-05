@@ -9,6 +9,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fetchForAgent } from "../net-guard.js";
 import { CRUX_ENV } from "../perf/config.js";
 import { VERIFY_ENV } from "../verify/config.js";
 import { VERSION } from "../version.js";
@@ -66,7 +67,10 @@ interface BodyCapture {
  */
 export async function startRecording(dir: string, opts: RecordOptions): Promise<Recording> {
   await mkdir(dir, { recursive: true });
+  // `original` restores the global fetch at the end. `send` sends the requests: a request can have the
+  // guarded dispatcher, an undici `Agent`, and the native fetch of Node cannot use it (see net-guard.ts).
   const original = globalThis.fetch;
+  const send = fetchForAgent(original);
   const entries: RecordedEntry[] = [];
   const captures: BodyCapture[] = [];
   const writes: Promise<void>[] = [];
@@ -116,7 +120,8 @@ export async function startRecording(dir: string, opts: RecordOptions): Promise<
     }
     let res: Response;
     try {
-      res = await original(input, init);
+      const hasDispatcher = (init as { dispatcher?: unknown } | undefined)?.dispatcher !== undefined;
+      res = await (hasDispatcher ? send : original)(input, init);
     } catch (err) {
       const error = errorFacts(err);
       if (error) error.message = scrubSecrets(error.message, secrets);

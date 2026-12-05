@@ -23,7 +23,7 @@
  */
 
 import { AuditError, DEFAULT_TIMEOUT_MS, USER_AGENT, decode, fetchText, isHtml, normalizeUrl, type FetchContext } from "../http.js";
-import { findBlocked, findDnsFailure, guardedDispatcher, isBlockedHost } from "../net-guard.js";
+import { findBlocked, findDnsFailure, guardedDispatcher, guardedFetch, isBlockedHost } from "../net-guard.js";
 import { parseRobotsFile, robotsAccess, type RobotsFile } from "../crawlers/robots.js";
 import { fetchRobotsTxt } from "../tools/check-ai-crawlers.js";
 import { hasNonHtmlExtension, parseSitemapXml, MAX_SITEMAP_BYTES } from "../site/discover.js";
@@ -218,7 +218,7 @@ export async function crawlSite(startInput: string, opts: CrawlOptions): Promise
     const t = performance.now();
     let res: Response;
     try {
-      res = await fetch(url, init);
+      res = await (ctx.blockPrivateNetworks === true ? guardedFetch : fetch)(url, init);
     } catch (err) {
       throw networkError(err, url, signal);
     }

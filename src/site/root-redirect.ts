@@ -8,7 +8,7 @@
  * - one default language: a permanent redirect (301 or 308) to the folder of that language.
  */
 import { USER_AGENT, type FetchContext } from "../http.js";
-import { guardedDispatcher, isBlockedHost } from "../net-guard.js";
+import { guardedDispatcher, guardedFetch, isBlockedHost } from "../net-guard.js";
 import { localeOf } from "./locales.js";
 
 /** The maximum number of redirects that the check follows. */
@@ -67,7 +67,7 @@ async function requestOnce(url: URL, ctx: FetchContext, signal: AbortSignal): Pr
     (init as { dispatcher?: unknown }).dispatcher = guardedDispatcher();
   }
   try {
-    const res = await fetch(url, init);
+    const res = await (ctx.blockPrivateNetworks === true ? guardedFetch : fetch)(url, init);
     await res.body?.cancel().catch(() => {});
     return { status: res.status, location: res.headers.get("location") };
   } catch {

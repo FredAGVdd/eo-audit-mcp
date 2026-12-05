@@ -9,10 +9,31 @@
  *
  * Node does not call `lookup` for an IP-literal host. The caller must check literals with
  * `isBlockedHost` before each request.
+ *
+ * Send a request with `guardedDispatcher` through `guardedFetch`, not through the global fetch.
+ * The global fetch of Node uses the undici copy in Node. That copy cannot use an `Agent` of the
+ * undici package (undici 8 and later): the request fails with UND_ERR_INVALID_ARG.
  */
 import dns from "node:dns";
 import { BlockList, isIP, type LookupFunction } from "node:net";
-import { Agent } from "undici";
+import { Agent, fetch as undiciFetch } from "undici";
+
+/** The global fetch of Node, before a test or the replay recorder replaces it. */
+const NATIVE_FETCH = globalThis.fetch;
+
+/**
+ * The fetch function to use for a request with an undici `Agent`.
+ * For the native fetch of Node, the function gives the fetch of the undici package.
+ * For a replacement (a test stub or the replay recorder), it gives the replacement.
+ */
+export function fetchForAgent(f: typeof fetch = globalThis.fetch): typeof fetch {
+  return f === NATIVE_FETCH ? (undiciFetch as unknown as typeof fetch) : f;
+}
+
+/** Send a request that can have `guardedDispatcher` as its dispatcher. */
+export function guardedFetch(input: string | URL, init: RequestInit): Promise<Response> {
+  return fetchForAgent()(input, init);
+}
 
 const V4_BLOCKED: ReadonlyArray<readonly [string, number]> = [
   ["0.0.0.0", 8], // "this" network and the unspecified address
