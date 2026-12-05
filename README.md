@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-black)](https://modelcontextprotocol.io)
 [![eo-audit-mcp MCP server](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp/badges/score.svg)](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp)
-[![Eo Audit MCP server](https://mcprush.com/badge/eo-audit-mcp/card.svg)](https://mcprush.com/to/eo-audit-mcp?ref=badge)
+[![eo-audit-mcp on mcprush](https://mcprush.com/badge/eo-audit-mcp/score.svg)](https://mcprush.com/to/eo-audit-mcp?ref=badge)
 
 **EO** stands for *engine optimization*: everywhere a page gets discovered, not just one channel. eo-audit-mcp is an MCP server that checks the basics that let classic search (SEO), AI answer engines (GEO) and social and chat link previews find, read and show a web page: can crawlers reach it, can they read it, is there enough on it, is the markup in order. Give your agent a URL; it gets back the problems it found, ranked by points on its own score, with a fix for each item.
 
@@ -39,6 +39,7 @@ _A real Claude Code session, recorded with `scripts/record-session.mjs` against 
 - [EO audit of a whole site](#eo-audit-of-a-whole-site)
 - [See it work](#see-it-work)
 - [Try it on Glama](#try-it-on-glama)
+- [On mcprush](#on-mcprush)
 - [Quick start](#quick-start)
 - [Ready-to-paste fixes](#ready-to-paste-fixes)
 - [In CI](#in-ci)
@@ -114,6 +115,12 @@ Add `--html reports/` to the `check` command (or `htmlReport: true` in the MCP t
 Want to look before you install? eo-audit-mcp is [listed on Glama](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp). There you can browse its tools and their inputs, check its quality score, and try it in the browser with [MCP Inspector](https://glama.ai/mcp/inspector).
 
 [![eo-audit-mcp MCP server](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp/badges/card.svg)](https://glama.ai/mcp/servers/FredAGVdd/eo-audit-mcp)
+
+## On mcprush
+
+eo-audit-mcp is also [listed on mcprush](https://mcprush.com/to/eo-audit-mcp?ref=badge), which rates MCP servers on security and on what access they need. The card shows how it scores.
+
+[![Eo Audit MCP server](https://mcprush.com/badge/eo-audit-mcp/card.svg)](https://mcprush.com/to/eo-audit-mcp?ref=badge)
 
 ## Quick start
 
