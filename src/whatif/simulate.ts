@@ -91,7 +91,7 @@ function fillText(text: string, ctx: FillContext, count: { n: number }, html = f
 function fillJsonLd(script: string, ctx: FillContext, count: { n: number }): string | null {
   let json: unknown;
   try {
-    json = JSON.parse(script.replace(/^\s*<script[^>]*>|<\/script>\s*$/g, ""));
+    json = JSON.parse(script.replace(/^\s*<script[^>]*>|<\/script>\s*$/gi, ""));
   } catch {
     return null;
   }

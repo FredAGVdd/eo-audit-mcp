@@ -9,7 +9,7 @@ const fixture = (name: string): ReportModel =>
 
 /** The inline scripts that the browser runs (not the JSON data block). */
 function inlineScripts(html: string): string[] {
-  return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? "");
+  return [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1] ?? "");
 }
 
 function cspOf(html: string): string {

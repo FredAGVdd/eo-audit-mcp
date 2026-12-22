@@ -6,6 +6,7 @@
 import { ogImageCheckFor, type OgImageInfo } from "../page/og-image.js";
 import { AuditError, isHtml, looksLikeHtml, normalizeUrl, type AuditErrorCode, type FetchContext, type PageResult } from "../http.js";
 import { UNSCORED } from "../checks.js";
+import { mdCell as cell } from "../text.js";
 import { parseRobotsFile } from "../crawlers/robots.js";
 import { llmsTxtMissing, siteLlmsPatch, type LlmsPage } from "../patches/llms.js";
 import { fileStatus } from "./check-llms-txt.js";
@@ -814,10 +815,6 @@ export async function pool<T, R>(
   };
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
   return out;
-}
-
-function cell(text: string): string {
-  return text.replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ");
 }
 
 /** The Markdown report of a site audit for the text block. */

@@ -5,6 +5,7 @@
  * It compares checks. It does not measure which page the answer engines cite.
  */
 import { UNSCORED } from "../checks.js";
+import { mdCell as cell } from "../text.js";
 import { AuditError, normalizeUrl, type FetchContext } from "../http.js";
 import type { Access, Confidence, Grade } from "../scoring.js";
 import type { Patch } from "../patches/types.js";
@@ -340,10 +341,6 @@ function noteOf(rows: ComparePage[], scoredCompetitors: number): string {
     parts.push(`${skipped} competitor ${skipped === 1 ? "page has" : "pages have"} no score, so the gaps and leads do not include ${skipped === 1 ? "it" : "them"}.`);
   }
   return parts.join(" ");
-}
-
-function cell(text: string): string {
-  return text.replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ");
 }
 
 /** The Markdown report of a comparison for the text block. */

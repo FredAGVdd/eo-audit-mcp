@@ -17,6 +17,7 @@ import { confirmLargeRun, positiveWholeNumber, RULE_OPTIONS, RULE_USAGE, rulesFr
 /** The deny and priority options as the user gave them. */
 export type RuleValues = Parameters<typeof rulesFromOptions>[0];
 import { VERSION } from "../version.js";
+import { mdCell as cell } from "../text.js";
 import { startRecording } from "../replay/record.js";
 import { ReplayLoadError, startReplay } from "../replay/replay.js";
 
@@ -297,10 +298,6 @@ export function summaryLine(o: PageOutcome, t: Thresholds): string {
 /** " (low confidence)" when the GEO score checks only access and layout (see geoConfidence). */
 function lowConfidence(r: Pick<GeoScoreReport, "geoConfidence">): string {
   return r.geoConfidence === "low" ? " (low confidence)" : "";
-}
-
-function cell(text: string): string {
-  return text.replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ");
 }
 
 /** The Markdown for --summary: a table with one row for each URL, then each full report in a `<details>` block. */

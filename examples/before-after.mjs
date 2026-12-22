@@ -264,7 +264,7 @@ function fillText(text, log) {
  * not a valid value for it.
  */
 function fillJsonLd(script, log) {
-  const json = JSON.parse(script.replace(/^\s*<script[^>]*>|<\/script>\s*$/g, ""));
+  const json = JSON.parse(script.replace(/^\s*<script[^>]*>|<\/script>\s*$/gi, ""));
   const isTodo = (v) => typeof v === "string" && v.startsWith("TODO:");
   const walk = (node) => {
     if (!node || typeof node !== "object") return;

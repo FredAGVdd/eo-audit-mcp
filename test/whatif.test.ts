@@ -91,7 +91,7 @@ describe("geo_score in what-if mode", () => {
     expect(w.placeholders).toBeGreaterThan(0);
     expect(w.note).toContain("changed nothing on the site");
     // The simulation sends no request of its own: only GET requests from the normal audit.
-    expect(calls.every((u) => u.startsWith(SITE))).toBe(true);
+    expect(calls.every((u) => new URL(u).origin === SITE)).toBe(true);
   });
 
   it("has no what-if result when the caller does not ask for it", async () => {

@@ -29,7 +29,7 @@ function combined(): EoAudit {
 }
 
 function scripts(doc: string): string[] {
-  return [...doc.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]!);
+  return [...doc.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1]!);
 }
 
 function cspOf(doc: string): string {

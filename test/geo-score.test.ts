@@ -534,7 +534,7 @@ describe("geo_score ranking, confidence and fetch fallback", () => {
     // A JSON-LD patch is valid JSON inside its script element.
     const jsonld = withPatch.find((f) => f.patch?.kind === "json-ld" && f.patch.content.startsWith("<script"));
     if (jsonld?.patch) {
-      const inner = jsonld.patch.content.replace(/^<script[^>]*>/, "").replace(/<\/script>\s*$/, "");
+      const inner = jsonld.patch.content.replace(/^<script[^>]*>/i, "").replace(/<\/script>\s*$/i, "");
       expect(() => JSON.parse(inner)).not.toThrow();
     }
   });

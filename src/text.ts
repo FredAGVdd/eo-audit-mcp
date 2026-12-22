@@ -27,3 +27,11 @@ export const CAP_NAME = 100;
 export function cap(s: string, max = CAP_TEXT): string {
   return s.length > max ? `${s.slice(0, max - 1)}…` : s;
 }
+
+/**
+ * Make text safe for one cell of a Markdown table. Escape backslashes first, then pipes, so that a
+ * backslash in the text cannot cancel the escape of a pipe. Replace line breaks with a space.
+ */
+export function mdCell(text: string): string {
+  return text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ");
+}
